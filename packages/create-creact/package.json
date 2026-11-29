@@ -1,6 +1,6 @@
 {
   "name": "create-creact",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Set up a React project with creact's lint, format, tsconfig, git hooks and tests",
   "keywords": [
     "create",
