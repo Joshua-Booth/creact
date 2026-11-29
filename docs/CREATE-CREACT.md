@@ -4,7 +4,7 @@
 
 ## Run it
 
-From npm, once it's published:
+From npm:
 
 ```sh
 pnpm create creact my-app --stack next
@@ -301,6 +301,5 @@ Note: `create-creact` is free on npm. `creact` is taken.
 - The extras, one overlay directory each, with their own `AGENTS.md` section and skills. The Storybook extra carries creact's `.claude/rules/storybook-stories.md`, and the Playwright extra the `playwright-cli` skill. PostHog and Sentry may not need flags, as their own skills do the setup.
 - More Better-T-Stack frontends, as under Add a Better-T-Stack frontend.
 - Root creact consumes the layer, so the oxlint rules exist once instead of twice. The root config could also allow node:test's `describe` and `it` under `no-floating-promises`, and add a `packages/create-creact/**` override for `detect-non-literal-fs-filename`, which would remove the file-level disables in the CLI.
-- Publishing. A `.ts` bin cannot run from `node_modules`, so `pnpm create creact` needs a `tsc` emit in `prepack`, or JavaScript source. The package version is `0.0.0` until then.
 - A `creact update` entry point, which is the rerun path with a name, and a scheduled workflow that opens it as a PR in each project.
 - Moving into an existing empty directory, such as `create-creact .`, is not atomic. A crash mid-move leaves a directory the rerun refuses.
