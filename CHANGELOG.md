@@ -2,64 +2,64 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.3.0](https://github.com/[secure]/creact/compare/v2.2.0...v2.3.0) (2026-11-29)
+## [2.3.0](https://github.com/Joshua-Booth/creact/compare/v2.2.0...v2.3.0) (2026-11-29)
 
 ### Features
 
-* **config:** add a ui:add script to create-creact on tailwind ([#229](https://github.com/[secure]/creact/issues/229)) ([51c7cf4](https://github.com/[secure]/creact/commit/51c7cf443ceb659e60794279b265acac30d8fa5e))
-* **config:** add checklist output and npm packaging to create-creact ([#231](https://github.com/[secure]/creact/issues/231)) ([a5c84b4](https://github.com/[secure]/creact/commit/a5c84b4a8f10224cd62fa8c92182bca5fb024459))
-* **config:** build create-creact on Better-T-Stack ([#199](https://github.com/[secure]/creact/issues/199)) ([8258d07](https://github.com/[secure]/creact/commit/8258d07f0338d27f70bd6b1dc3d741bb3f97978b))
-* **config:** commit the agent setup ([#196](https://github.com/[secure]/creact/issues/196)) ([d320ef1](https://github.com/[secure]/creact/commit/d320ef1bbd752ae636660f6e398c2c356cc4442a))
-* **config:** finish the StyleX path in create-creact ([#203](https://github.com/[secure]/creact/issues/203)) ([8df9c2f](https://github.com/[secure]/creact/commit/8df9c2f1aa76e8c4fa28ac40dc5c3a1e3b106e18))
-* **config:** give create-creact projects the agent setup ([#201](https://github.com/[secure]/creact/issues/201)) ([026d9e9](https://github.com/[secure]/creact/commit/026d9e97069172cf16c3eb7d840fcd4179140bb4))
-* **config:** let new projects pick a styling path ([#197](https://github.com/[secure]/creact/issues/197)) ([fda9969](https://github.com/[secure]/creact/commit/fda9969f9e7c08ba9553369de36c5df6c9c2e2f1))
-* **config:** let projects without the creact layout use the registry ([#202](https://github.com/[secure]/creact/issues/202)) ([ee30c83](https://github.com/[secure]/creact/commit/ee30c83b91afd8233307858f5e7b736fa2fed4e0))
-* **config:** lint generated apps against their design system ([#236](https://github.com/[secure]/creact/issues/236)) ([a0d6ebe](https://github.com/[secure]/creact/commit/a0d6ebeac643b879edd4d9d58b38a78a5b062d09))
-* **config:** offer vite+ as a create-creact toolchain ([#206](https://github.com/[secure]/creact/issues/206)) ([5818917](https://github.com/[secure]/creact/commit/58189177b9d4e7e89867c2af081db1d49fb26103))
-* **config:** publish creact as a shadcn registry ([#194](https://github.com/[secure]/creact/issues/194)) ([41fe07f](https://github.com/[secure]/creact/commit/41fe07fac1ad42a99eecdd54363e1d66ca4e27c6))
-* **config:** replace eslint/prettier with oxlint/oxfmt ([#191](https://github.com/[secure]/creact/issues/191)) ([8a9e530](https://github.com/[secure]/creact/commit/8a9e530a074798717cefdf6c55cf18199fee9add))
-* **config:** spike a create-creact cli ([#195](https://github.com/[secure]/creact/issues/195)) ([94e254f](https://github.com/[secure]/creact/commit/94e254f785906f7eb0c15142f4ba6d2f5bbdbcf3))
-* **config:** upgrade dependencies to latest ([#190](https://github.com/[secure]/creact/issues/190)) ([3d1b92a](https://github.com/[secure]/creact/commit/3d1b92a8db17eeede9823ea04c454c490c9adc36))
-* **shared:** migrate cn helper to shadcn cn package ([#189](https://github.com/[secure]/creact/issues/189)) ([616703c](https://github.com/[secure]/creact/commit/616703c367b6ff50f91f1d12473cdd896652c78c))
+* **config:** add a ui:add script to create-creact on tailwind ([#229](https://github.com/Joshua-Booth/creact/issues/229)) ([51c7cf4](https://github.com/Joshua-Booth/creact/commit/51c7cf443ceb659e60794279b265acac30d8fa5e))
+* **config:** add checklist output and npm packaging to create-creact ([#231](https://github.com/Joshua-Booth/creact/issues/231)) ([a5c84b4](https://github.com/Joshua-Booth/creact/commit/a5c84b4a8f10224cd62fa8c92182bca5fb024459))
+* **config:** build create-creact on Better-T-Stack ([#199](https://github.com/Joshua-Booth/creact/issues/199)) ([8258d07](https://github.com/Joshua-Booth/creact/commit/8258d07f0338d27f70bd6b1dc3d741bb3f97978b))
+* **config:** commit the agent setup ([#196](https://github.com/Joshua-Booth/creact/issues/196)) ([d320ef1](https://github.com/Joshua-Booth/creact/commit/d320ef1bbd752ae636660f6e398c2c356cc4442a))
+* **config:** finish the StyleX path in create-creact ([#203](https://github.com/Joshua-Booth/creact/issues/203)) ([8df9c2f](https://github.com/Joshua-Booth/creact/commit/8df9c2f1aa76e8c4fa28ac40dc5c3a1e3b106e18))
+* **config:** give create-creact projects the agent setup ([#201](https://github.com/Joshua-Booth/creact/issues/201)) ([026d9e9](https://github.com/Joshua-Booth/creact/commit/026d9e97069172cf16c3eb7d840fcd4179140bb4))
+* **config:** let new projects pick a styling path ([#197](https://github.com/Joshua-Booth/creact/issues/197)) ([fda9969](https://github.com/Joshua-Booth/creact/commit/fda9969f9e7c08ba9553369de36c5df6c9c2e2f1))
+* **config:** let projects without the creact layout use the registry ([#202](https://github.com/Joshua-Booth/creact/issues/202)) ([ee30c83](https://github.com/Joshua-Booth/creact/commit/ee30c83b91afd8233307858f5e7b736fa2fed4e0))
+* **config:** lint generated apps against their design system ([#236](https://github.com/Joshua-Booth/creact/issues/236)) ([a0d6ebe](https://github.com/Joshua-Booth/creact/commit/a0d6ebeac643b879edd4d9d58b38a78a5b062d09))
+* **config:** offer vite+ as a create-creact toolchain ([#206](https://github.com/Joshua-Booth/creact/issues/206)) ([5818917](https://github.com/Joshua-Booth/creact/commit/58189177b9d4e7e89867c2af081db1d49fb26103))
+* **config:** publish creact as a shadcn registry ([#194](https://github.com/Joshua-Booth/creact/issues/194)) ([41fe07f](https://github.com/Joshua-Booth/creact/commit/41fe07fac1ad42a99eecdd54363e1d66ca4e27c6))
+* **config:** replace eslint/prettier with oxlint/oxfmt ([#191](https://github.com/Joshua-Booth/creact/issues/191)) ([8a9e530](https://github.com/Joshua-Booth/creact/commit/8a9e530a074798717cefdf6c55cf18199fee9add))
+* **config:** spike a create-creact cli ([#195](https://github.com/Joshua-Booth/creact/issues/195)) ([94e254f](https://github.com/Joshua-Booth/creact/commit/94e254f785906f7eb0c15142f4ba6d2f5bbdbcf3))
+* **config:** upgrade dependencies to latest ([#190](https://github.com/Joshua-Booth/creact/issues/190)) ([3d1b92a](https://github.com/Joshua-Booth/creact/commit/3d1b92a8db17eeede9823ea04c454c490c9adc36))
+* **shared:** migrate cn helper to shadcn cn package ([#189](https://github.com/Joshua-Booth/creact/issues/189)) ([616703c](https://github.com/Joshua-Booth/creact/commit/616703c367b6ff50f91f1d12473cdd896652c78c))
 
 ### Bug Fixes
 
-* **deps:** lock the grilling skill that grill-me calls ([#228](https://github.com/[secure]/creact/issues/228)) ([d84e8ca](https://github.com/[secure]/creact/commit/d84e8ca2333346421045499fa3d5e2a98031ca51))
-* **deps:** patch new dependency advisories ([#207](https://github.com/[secure]/creact/issues/207)) ([6de7f33](https://github.com/[secure]/creact/commit/6de7f33f98e8a2020d9268649bbfb33c4203021b))
-* **deps:** patch new dependency advisories ([#208](https://github.com/[secure]/creact/issues/208)) ([c202cd5](https://github.com/[secure]/creact/commit/c202cd5c9d93f1777e7a8f01fed897ece5a808b2))
-* **deps:** patch systeminformation command injection advisory ([#222](https://github.com/[secure]/creact/issues/222)) ([68f16d1](https://github.com/[secure]/creact/commit/68f16d1123ff4ee96115cdc3ad28ecbaedf13a1f))
-* **deps:** patch vulnerable transitive dependencies ([#193](https://github.com/[secure]/creact/issues/193)) ([e0f6911](https://github.com/[secure]/creact/commit/e0f6911293fe374431d3766ca30fa409b907e7f7))
-* **deps:** update @tanstack/react-table to ^9.2.4 ([#185](https://github.com/[secure]/creact/issues/185)) ([631fc96](https://github.com/[secure]/creact/commit/631fc96694882631150586d46bbae724cc2502d8))
-* **deps:** update @tanstack/react-virtual to ^3.14.23 ([#220](https://github.com/[secure]/creact/issues/220)) ([d47f4ff](https://github.com/[secure]/creact/commit/d47f4ff889f7e6b4822ec618f17d8a6631544eb2))
-* **deps:** update all non-major dependencies ([#221](https://github.com/[secure]/creact/issues/221)) ([cff167e](https://github.com/[secure]/creact/commit/cff167e106f453afc541fc26a776977413446b4b))
-* **deps:** update i18n ([#223](https://github.com/[secure]/creact/issues/223)) ([f358ecd](https://github.com/[secure]/creact/commit/f358ecd04dc26b11c9343f8e148fc3e87a1fee3d))
-* **deps:** update posthog-js to ^1.422.5 ([#186](https://github.com/[secure]/creact/issues/186)) ([65f42ae](https://github.com/[secure]/creact/commit/65f42aeab852e7548643176678fcde4268ce341d))
-* **deps:** update react ecosystem to ^8.3.1 ([#187](https://github.com/[secure]/creact/issues/187)) ([e7b0f1e](https://github.com/[secure]/creact/commit/e7b0f1e35b4401c3f5d4c7aea05e8dba10576851))
-* **deps:** update react ecosystem to ^8.5.1 ([#224](https://github.com/[secure]/creact/issues/224)) ([7b1b265](https://github.com/[secure]/creact/commit/7b1b26524ef446151dc6b9c105a98fbc20cc9041))
-* **shared:** skip non-string fields in api error messages ([#209](https://github.com/[secure]/creact/issues/209)) ([1a7667b](https://github.com/[secure]/creact/commit/1a7667b973a71f1d24e19de3a322b88b54fbc3b4))
+* **deps:** lock the grilling skill that grill-me calls ([#228](https://github.com/Joshua-Booth/creact/issues/228)) ([d84e8ca](https://github.com/Joshua-Booth/creact/commit/d84e8ca2333346421045499fa3d5e2a98031ca51))
+* **deps:** patch new dependency advisories ([#207](https://github.com/Joshua-Booth/creact/issues/207)) ([6de7f33](https://github.com/Joshua-Booth/creact/commit/6de7f33f98e8a2020d9268649bbfb33c4203021b))
+* **deps:** patch new dependency advisories ([#208](https://github.com/Joshua-Booth/creact/issues/208)) ([c202cd5](https://github.com/Joshua-Booth/creact/commit/c202cd5c9d93f1777e7a8f01fed897ece5a808b2))
+* **deps:** patch systeminformation command injection advisory ([#222](https://github.com/Joshua-Booth/creact/issues/222)) ([68f16d1](https://github.com/Joshua-Booth/creact/commit/68f16d1123ff4ee96115cdc3ad28ecbaedf13a1f))
+* **deps:** patch vulnerable transitive dependencies ([#193](https://github.com/Joshua-Booth/creact/issues/193)) ([e0f6911](https://github.com/Joshua-Booth/creact/commit/e0f6911293fe374431d3766ca30fa409b907e7f7))
+* **deps:** update @tanstack/react-table to ^9.2.4 ([#185](https://github.com/Joshua-Booth/creact/issues/185)) ([631fc96](https://github.com/Joshua-Booth/creact/commit/631fc96694882631150586d46bbae724cc2502d8))
+* **deps:** update @tanstack/react-virtual to ^3.14.23 ([#220](https://github.com/Joshua-Booth/creact/issues/220)) ([d47f4ff](https://github.com/Joshua-Booth/creact/commit/d47f4ff889f7e6b4822ec618f17d8a6631544eb2))
+* **deps:** update all non-major dependencies ([#221](https://github.com/Joshua-Booth/creact/issues/221)) ([cff167e](https://github.com/Joshua-Booth/creact/commit/cff167e106f453afc541fc26a776977413446b4b))
+* **deps:** update i18n ([#223](https://github.com/Joshua-Booth/creact/issues/223)) ([f358ecd](https://github.com/Joshua-Booth/creact/commit/f358ecd04dc26b11c9343f8e148fc3e87a1fee3d))
+* **deps:** update posthog-js to ^1.422.5 ([#186](https://github.com/Joshua-Booth/creact/issues/186)) ([65f42ae](https://github.com/Joshua-Booth/creact/commit/65f42aeab852e7548643176678fcde4268ce341d))
+* **deps:** update react ecosystem to ^8.3.1 ([#187](https://github.com/Joshua-Booth/creact/issues/187)) ([e7b0f1e](https://github.com/Joshua-Booth/creact/commit/e7b0f1e35b4401c3f5d4c7aea05e8dba10576851))
+* **deps:** update react ecosystem to ^8.5.1 ([#224](https://github.com/Joshua-Booth/creact/issues/224)) ([7b1b265](https://github.com/Joshua-Booth/creact/commit/7b1b26524ef446151dc6b9c105a98fbc20cc9041))
+* **shared:** skip non-string fields in api error messages ([#209](https://github.com/Joshua-Booth/creact/issues/209)) ([1a7667b](https://github.com/Joshua-Booth/creact/commit/1a7667b973a71f1d24e19de3a322b88b54fbc3b4))
 
 ### Code Refactoring
 
-* **shared:** collapse duplicate api error parsing ([#204](https://github.com/[secure]/creact/issues/204)) ([c556276](https://github.com/[secure]/creact/commit/c5562764f360554ab732d2004ab33b048c153272))
+* **shared:** collapse duplicate api error parsing ([#204](https://github.com/Joshua-Booth/creact/issues/204)) ([c556276](https://github.com/Joshua-Booth/creact/commit/c5562764f360554ab732d2004ab33b048c153272))
 
 ### Documentation
 
-* **config:** correct what the ui:add docs promise ([#230](https://github.com/[secure]/creact/issues/230)) ([c21520e](https://github.com/[secure]/creact/commit/c21520e4d7e43753e03f6f7176d574e33944f8cf))
-* describe all three ways to use creact in the tagline ([#210](https://github.com/[secure]/creact/issues/210)) ([004a583](https://github.com/[secure]/creact/commit/004a583ef4179b0a5ef0c0d8728ff0fa782bc519))
-* drop the wrong tailwind v3 advice from the readme ([#212](https://github.com/[secure]/creact/issues/212)) ([86b0a0a](https://github.com/[secure]/creact/commit/86b0a0ab3ccf94e7a8db6f20a412beaba3cb0f81))
-* fold the readme deployment section into a docs link ([#214](https://github.com/[secure]/creact/issues/214)) ([c5e1092](https://github.com/[secure]/creact/commit/c5e1092ff504313d209c81d970a51ff7e797929a))
-* move the readme detail into docs pages ([#198](https://github.com/[secure]/creact/issues/198)) ([f42d85e](https://github.com/[secure]/creact/commit/f42d85e1520753f84d70119ed08f6d046abf944b))
-* say the default branch, not main, in AGENTS.md ([#216](https://github.com/[secure]/creact/issues/216)) ([26d7f07](https://github.com/[secure]/creact/commit/26d7f0762e3d2c8337f932a925b613315f48c99e))
+* **config:** correct what the ui:add docs promise ([#230](https://github.com/Joshua-Booth/creact/issues/230)) ([c21520e](https://github.com/Joshua-Booth/creact/commit/c21520e4d7e43753e03f6f7176d574e33944f8cf))
+* describe all three ways to use creact in the tagline ([#210](https://github.com/Joshua-Booth/creact/issues/210)) ([004a583](https://github.com/Joshua-Booth/creact/commit/004a583ef4179b0a5ef0c0d8728ff0fa782bc519))
+* drop the wrong tailwind v3 advice from the readme ([#212](https://github.com/Joshua-Booth/creact/issues/212)) ([86b0a0a](https://github.com/Joshua-Booth/creact/commit/86b0a0ab3ccf94e7a8db6f20a412beaba3cb0f81))
+* fold the readme deployment section into a docs link ([#214](https://github.com/Joshua-Booth/creact/issues/214)) ([c5e1092](https://github.com/Joshua-Booth/creact/commit/c5e1092ff504313d209c81d970a51ff7e797929a))
+* move the readme detail into docs pages ([#198](https://github.com/Joshua-Booth/creact/issues/198)) ([f42d85e](https://github.com/Joshua-Booth/creact/commit/f42d85e1520753f84d70119ed08f6d046abf944b))
+* say the default branch, not main, in AGENTS.md ([#216](https://github.com/Joshua-Booth/creact/issues/216)) ([26d7f07](https://github.com/Joshua-Booth/creact/commit/26d7f0762e3d2c8337f932a925b613315f48c99e))
 
-## [2.2.0](https://github.com/[secure]/creact/compare/v2.1.0...v2.2.0) (2026-08-29)
+## [2.2.0](https://github.com/Joshua-Booth/creact/compare/v2.1.0...v2.2.0) (2026-08-29)
 
 ### Features
 
-* **shared:** migrate tables to react-table v9 ([bf26420](https://github.com/[secure]/creact/commit/bf2642010cca30581f2114de9802b04d6f608906))
+* **shared:** migrate tables to react-table v9 ([bf26420](https://github.com/Joshua-Booth/creact/commit/bf2642010cca30581f2114de9802b04d6f608906))
 
 ### Bug Fixes
 
-* **deps:** patch vulnerable transitive dependencies ([7c6297a](https://github.com/[secure]/creact/commit/7c6297a78be3373a62a0585b4751565315584dd5))
+* **deps:** patch vulnerable transitive dependencies ([7c6297a](https://github.com/Joshua-Booth/creact/commit/7c6297a78be3373a62a0585b4751565315584dd5))
 
 ## [2.1.0](https://github.com/Joshua-Booth/creact/compare/v2.0.1...v2.1.0) (2026-07-13)
 
