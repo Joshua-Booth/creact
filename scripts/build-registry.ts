@@ -641,8 +641,8 @@ function buildInfraItems() {
       type: "registry:item",
       title: "Linting",
       description:
-        "creact Oxlint and Oxfmt config: type-aware TypeScript, React, a11y, sonarjs, unicorn, JSDoc and Tailwind class checks, plus import sorting.",
-      paths: ["oxlint.config.ts", ".oxfmtrc.json"],
+        "creact Oxlint and Oxfmt config: type-aware TypeScript, React, a11y, sonarjs, unicorn, JSDoc, Tailwind class and design-system checks, plus import sorting.",
+      paths: ["oxlint.config.ts", "oxlint.styling.ts", ".oxfmtrc.json"],
       packagesReferencedByName: ["oxfmt", "oxlint-tsgolint"],
       docs: "Run with: oxlint --max-warnings 0 && oxfmt --check",
     }),
