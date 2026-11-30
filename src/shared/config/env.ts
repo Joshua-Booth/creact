@@ -11,8 +11,9 @@ const serverEnv: Record<string, string | undefined> =
 // Typed alias avoids `any` from Vite's catch-all `ImportMetaEnv` index signature.
 const clientEnv = import.meta.env as Record<string, string | undefined>;
 
-// Prefer runtime NODE_ENV (server) over build-time MODE (client) so
-// SSR respects the actual process environment, not the Vite build mode.
+// Prefer the runtime NODE_ENV over Vite's MODE, so SSR follows the actual
+// process environment. MODE is baked into both bundles at build time, so a
+// production build started without NODE_ENV still resolves to production.
 const nodeEnv = serverEnv.NODE_ENV ?? clientEnv.MODE;
 
 /**
