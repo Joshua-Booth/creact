@@ -118,9 +118,6 @@ const isShipped = (file: string) =>
   !/\.stories\.tsx$|\.mdx$/.test(file) &&
   !file.split(path.sep).includes("demo");
 
-// An import can leave off the extension of the .ts file it names.
-const withoutTsExtension = (file: string) => file.replace(/\.tsx?$/, "");
-
 function titleCase(name: string) {
   return name
     .split("-")
@@ -277,7 +274,7 @@ function barrelReexportsOthers(itemDir: string) {
 
 function recordImport(
   specifier: string,
-  fileDir: string,
+  filePath: string,
   ownPaths: string[],
   targets: ImportTargets
 ) {
@@ -294,7 +291,7 @@ function recordImport(
   }
 
   const absolute = specifier.startsWith(".")
-    ? path.resolve(fileDir, specifier)
+    ? path.resolve(path.dirname(filePath), specifier)
     : resolveAlias(specifier);
 
   if (
@@ -305,12 +302,13 @@ function recordImport(
     const name = path.basename(absolute);
 
     warnings.push(
-      `${path.relative(ROOT, fileDir)}: "${specifier}" barrel re-exports more than ./${name}, so consumers' copies would import "${specifier}/${name}" and miss those exports. Import the specific file instead.`
+      `${path.relative(ROOT, filePath)}: "${specifier}" barrel re-exports more than ./${name}, so consumers' copies would import "${specifier}/${name}" and miss those exports. Import the specific file instead.`
     );
   }
 
+  // An import can leave off the extension of the .ts file it names.
   const within = (scope: string) =>
-    withoutTsExtension(absolute) === withoutTsExtension(scope) ||
+    [absolute, `${absolute}.ts`, `${absolute}.tsx`].includes(scope) ||
     absolute.startsWith(scope + path.sep);
 
   if (ownPaths.some(within)) return;
@@ -321,7 +319,7 @@ function recordImport(
 
   if (item === undefined) {
     warnings.push(
-      `${path.relative(ROOT, fileDir)}: unmapped internal import "${specifier}"`
+      `${path.relative(ROOT, filePath)}: unmapped internal import "${specifier}"`
     );
 
     return;
@@ -337,7 +335,7 @@ function collectImports(filePaths: string[], ownPaths: string[]) {
     if (!/\.tsx?$/.test(filePath)) continue;
 
     for (const specifier of parseImports(readFileSync(filePath, "utf8"))) {
-      recordImport(specifier, path.dirname(filePath), ownPaths, targets);
+      recordImport(specifier, filePath, ownPaths, targets);
     }
   }
 
