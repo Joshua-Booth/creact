@@ -87,7 +87,7 @@
     "src/shared/ui/toast/index.ts": 7
   },
   "maxFileLines": {
-    "oxlint.config.ts": 770,
+    "oxlint.config.ts": 752,
     "packages/create-creact/src/layer.ts": 987,
     "packages/create-creact/src/ui.ts": 659,
     "scripts/build-registry.ts": 753,

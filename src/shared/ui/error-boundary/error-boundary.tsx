@@ -77,10 +77,7 @@ function ErrorFallback({ onReset }: ErrorFallbackProps) {
   return (
     <Empty className="min-h-100">
       <EmptyHeader>
-        <EmptyMedia
-          variant="icon"
-          className="bg-destructive/10 text-destructive rounded-full"
-        >
+        <EmptyMedia variant="destructive">
           <AlertTriangle />
         </EmptyMedia>
         <EmptyTitle>{t("errors.boundaryError")}</EmptyTitle>

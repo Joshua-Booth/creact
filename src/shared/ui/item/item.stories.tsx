@@ -141,7 +141,7 @@ export const AvatarStory = meta.story({
           <ItemDescription>Product Designer</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="ghost" size="icon-sm" title="Add to team">
+          <Button variant="ghost" size="icon-sm" aria-label="Add to team">
             <PlusIcon />
           </Button>
         </ItemActions>
@@ -204,10 +204,10 @@ export const Actions = meta.story({
         <ItemDescription>12 items</ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button variant="ghost" size="icon-sm" title="Add to favorites">
+        <Button variant="ghost" size="icon-sm" aria-label="Add to favorites">
           <StarIcon />
         </Button>
-        <Button variant="ghost" size="icon-sm" title="More options">
+        <Button variant="ghost" size="icon-sm" aria-label="More options">
           <MoreHorizontalIcon />
         </Button>
       </ItemActions>
@@ -229,7 +229,7 @@ export const Header = meta.story({
           />
         </ItemMedia>
         <ItemActions>
-          <Button variant="ghost" size="icon-sm" title="More options">
+          <Button variant="ghost" size="icon-sm" aria-label="More options">
             <MoreHorizontalIcon />
           </Button>
         </ItemActions>
@@ -600,7 +600,7 @@ Default.test(
             <Button
               variant="ghost"
               size="icon-sm"
-              title="Add to favorites"
+              aria-label="Add to favorites"
               onClick={onFavoriteClick}
             >
               <StarIcon />
@@ -608,7 +608,7 @@ Default.test(
             <Button
               variant="ghost"
               size="icon-sm"
-              title="More options"
+              aria-label="More options"
               onClick={onMoreClick}
             >
               <MoreHorizontalIcon />
