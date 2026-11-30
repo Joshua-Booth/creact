@@ -25,7 +25,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   render: (args) => (
     <div className="flex items-center gap-4">
-      <Skeleton {...args} className="size-12 rounded-full" />
+      <Skeleton {...args} shape="circle" className="size-12" />
       <div className="space-y-2">
         <Skeleton {...args} className="h-4 w-[250px]" />
         <Skeleton {...args} className="h-4 w-[200px]" />

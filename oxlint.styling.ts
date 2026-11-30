@@ -6,9 +6,9 @@ type Override = NonNullable<OxlintConfig["overrides"]>[number];
 
 type Rules = NonNullable<Override["rules"]>;
 
-// These rules keep call sites from restyling a primitive. The primitives
-// themselves are built by styling their parts, and stories style them to show
-// them off, so neither follows them. icon-button-label stays on for both.
+// These rules keep call sites from restyling a primitive. The primitives are
+// built by styling their parts, and their stories style them to show them off,
+// so src/shared/ui doesn't follow them. icon-button-label still applies.
 const restylingRulesOff: Rules = {
   "design-system/layout-only-classname": "off",
   "design-system/no-raw-values": "off",
@@ -66,7 +66,7 @@ export const styling = {
       },
     },
     {
-      files: ["src/shared/ui/**", "**/*.stories.tsx"],
+      files: ["src/shared/ui/**"],
       rules: restylingRulesOff,
     },
     {
