@@ -1,3 +1,6 @@
+import storybookMain from "../.storybook/main.ts";
+import lintConfig from "../oxlint.config.ts";
+
 /** A registry item that ships files as they are. */
 export interface InfraSpec {
   name: string;
@@ -8,6 +11,21 @@ export interface InfraSpec {
   packagesReferencedByName?: string[];
   docs?: string;
 }
+
+// Oxlint loads its JS plugins, and Storybook its addons, by name rather than
+// by import, so read them from the configs.
+const lintPlugins = [
+  lintConfig.jsPlugins,
+  ...lintConfig.overrides.map((override) => override.jsPlugins),
+].flatMap((plugins) =>
+  (plugins ?? []).map((plugin) =>
+    typeof plugin === "string" ? plugin : plugin.specifier
+  )
+);
+
+const storybookAddons = (storybookMain.addons ?? []).map((addon) =>
+  typeof addon === "string" ? addon : addon.name
+);
 
 /**
  * creact's tooling and setup items. Paths are relative to the repo root, and
@@ -29,6 +47,7 @@ export const INFRA_ITEMS: InfraSpec[] = [
     description:
       "creact Storybook 10 infrastructure: preview with i18n and theme decorators, browser-mode vitest wiring, and MSW addon setup.",
     paths: [".storybook", "config/vite-aliases.ts"],
+    packagesReferencedByName: ["storybook", ...storybookAddons],
     docs: "Expects the creact layout (src/app/styles/globals.css, @/* path alias). Run storybook with: storybook dev --config-dir .storybook",
   },
   {
@@ -43,7 +62,7 @@ export const INFRA_ITEMS: InfraSpec[] = [
       "config/landmines-allow.json",
       ".oxfmtrc.json",
     ],
-    packagesReferencedByName: ["oxfmt", "oxlint-tsgolint"],
+    packagesReferencedByName: ["oxfmt", "oxlint-tsgolint", ...lintPlugins],
     docs: "Run with: oxlint --max-warnings 0 && oxfmt --check",
   },
   {

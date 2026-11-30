@@ -96,7 +96,9 @@ mise run registry:build
 
 When shipped code starts importing a package that needs the app to set something up, add a row to `HOST_REQUIREMENTS` in the script. The generator then adds the `needs-*` item to every item that imports the package.
 
-The tooling items are listed in `scripts/registry-infra.ts`. A listed file ships only itself, so when it imports another local file, list that file too. The generator warns about any it's missing.
+`i18n` and the tooling items are listed in `scripts/registry-infra.ts`. A listed file ships only itself, so when it imports another local file, list that file too. The generator warns about a missing file in an `import … from`, but not one named some other way, such as a dynamic `import()` or a tsconfig's `extends`.
+
+Oxlint loads its JS plugins, and Storybook its addons, by name rather than by import. The script reads them from `oxlint.config.ts` and `.storybook/main.ts`, so a plugin or addon added there is declared automatically.
 
 CI runs `mise run registry:check`. It fails if `registry.json` is out of date or the generator prints a warning. It also type-checks the shipped code without ts-reset, as projects that add the items don't load it.
 
