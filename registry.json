@@ -1394,6 +1394,11 @@
           "target": "~/oxlint.styling.ts"
         },
         {
+          "path": "config/landmines-allow.json",
+          "type": "registry:file",
+          "target": "~/config/landmines-allow.json"
+        },
+        {
           "path": ".oxfmtrc.json",
           "type": "registry:file",
           "target": "~/.oxfmtrc.json"

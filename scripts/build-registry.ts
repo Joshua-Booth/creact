@@ -3,6 +3,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { aliases } from "../config/vite-aliases.ts";
+import { INFRA_ITEMS, type InfraSpec } from "./registry-infra.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const UI_DIR = path.join(ROOT, "src/shared/ui");
@@ -116,6 +117,9 @@ function listDirs(dir: string) {
 const isShipped = (file: string) =>
   !/\.stories\.tsx$|\.mdx$/.test(file) &&
   !file.split(path.sep).includes("demo");
+
+// An import can leave off the extension of the .ts file it names.
+const withoutTsExtension = (file: string) => file.replace(/\.tsx?$/, "");
 
 function titleCase(name: string) {
   return name
@@ -274,7 +278,7 @@ function barrelReexportsOthers(itemDir: string) {
 function recordImport(
   specifier: string,
   fileDir: string,
-  ownDirs: string[],
+  ownPaths: string[],
   targets: ImportTargets
 ) {
   if (specifier.startsWith("node:")) return;
@@ -305,10 +309,11 @@ function recordImport(
     );
   }
 
-  const within = (dir: string) =>
-    absolute === dir || absolute.startsWith(dir + path.sep);
+  const within = (scope: string) =>
+    withoutTsExtension(absolute) === withoutTsExtension(scope) ||
+    absolute.startsWith(scope + path.sep);
 
-  if (ownDirs.some(within)) return;
+  if (ownPaths.some(within)) return;
 
   if (PREINSTALLED_DIRS.some(within)) return;
 
@@ -325,14 +330,14 @@ function recordImport(
   targets.items.add(item);
 }
 
-function collectImports(filePaths: string[], ownDirs: string[]) {
+function collectImports(filePaths: string[], ownPaths: string[]) {
   const targets: ImportTargets = { npm: new Set(), items: new Set() };
 
   for (const filePath of filePaths) {
     if (!/\.tsx?$/.test(filePath)) continue;
 
     for (const specifier of parseImports(readFileSync(filePath, "utf8"))) {
-      recordImport(specifier, path.dirname(filePath), ownDirs, targets);
+      recordImport(specifier, path.dirname(filePath), ownPaths, targets);
     }
   }
 
@@ -465,16 +470,6 @@ function assertNoSliceNameCollisions() {
   }
 }
 
-interface InfraSpec {
-  name: string;
-  type: string;
-  title: string;
-  description: string;
-  paths: string[];
-  packagesReferencedByName?: string[];
-  docs?: string;
-}
-
 function buildInfraItem(spec: InfraSpec) {
   const filePaths = spec.paths.flatMap((relative) => {
     const absolute = path.join(ROOT, relative);
@@ -484,13 +479,10 @@ function buildInfraItem(spec: InfraSpec) {
       : [absolute];
   });
 
-  const ownDirs = spec.paths.map((relative) => {
-    const absolute = path.join(ROOT, relative);
+  // A listed file owns only itself, so a sibling it imports must be listed too.
+  const ownPaths = spec.paths.map((relative) => path.join(ROOT, relative));
 
-    return statSync(absolute).isDirectory() ? absolute : path.dirname(absolute);
-  });
-
-  const targets = collectImports(filePaths, ownDirs);
+  const targets = collectImports(filePaths, ownPaths);
 
   for (const pkg of spec.packagesReferencedByName ?? []) targets.npm.add(pkg);
 
@@ -617,60 +609,7 @@ function buildHostRequirementItem(requirement: HostRequirement) {
 }
 
 function buildInfraItems() {
-  return [
-    buildThemeItem(),
-    buildInfraItem({
-      name: "i18n",
-      type: "registry:item",
-      title: "I18n",
-      description:
-        "creact's English strings for i18next, in the common, components and validation namespaces, and initI18n() to load them. creact apps have these already.",
-      paths: ["src/shared/i18n"],
-    }),
-    buildInfraItem({
-      name: "storybook-setup",
-      type: "registry:item",
-      title: "Storybook Setup",
-      description:
-        "creact Storybook 10 infrastructure: preview with i18n and theme decorators, browser-mode vitest wiring, and MSW addon setup.",
-      paths: [".storybook", "config/vite-aliases.ts"],
-      docs: "Expects the creact layout (src/app/styles/globals.css, @/* path alias). Run storybook with: storybook dev --config-dir .storybook",
-    }),
-    buildInfraItem({
-      name: "linting",
-      type: "registry:item",
-      title: "Linting",
-      description:
-        "creact Oxlint and Oxfmt config: type-aware TypeScript, React, a11y, sonarjs, unicorn, JSDoc, Tailwind class and design-system checks, plus import sorting.",
-      paths: ["oxlint.config.ts", "oxlint.styling.ts", ".oxfmtrc.json"],
-      packagesReferencedByName: ["oxfmt", "oxlint-tsgolint"],
-      docs: "Run with: oxlint --max-warnings 0 && oxfmt --check",
-    }),
-    buildInfraItem({
-      name: "commit-conventions",
-      type: "registry:item",
-      title: "Commit Conventions",
-      description:
-        "creact commitlint config: FSD-aware scopes, imperative mood, and atomic-commit rules.",
-      paths: ["config/commitlint.config.ts", "config/commitlint-ci.config.ts"],
-      packagesReferencedByName: [
-        "@commitlint/cli",
-        "@commitlint/config-conventional",
-        "commitlint-plugin-selective-scope",
-        "commitlint-plugin-function-rules",
-      ],
-      docs: "Wire into husky: commitlint --config config/commitlint.config.ts --edit $1",
-    }),
-    buildInfraItem({
-      name: "fsd-scaffolding",
-      type: "registry:item",
-      title: "FSD Scaffolding",
-      description:
-        "Plop generators for Feature-Sliced Design: scaffold slices and UI components with stories in the creact layout.",
-      paths: ["config/plopfile.ts", "config/plop-templates"],
-      docs: "Run with: plop --plopfile config/plopfile.ts --dest .",
-    }),
-  ];
+  return [buildThemeItem(), ...INFRA_ITEMS.map((spec) => buildInfraItem(spec))];
 }
 
 function verifyRegistryDependencies(items: RegistryItem[]) {
