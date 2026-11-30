@@ -111,6 +111,7 @@ function InnerLayout({
         <JsonLd data={generateOrganizationJsonLd()} />
         <JsonLd data={generateWebSiteJsonLd()} />
 
+        {/* oxlint-disable-next-line design-system/no-raw-values -- a meta tag can't read a CSS variable, so theme-color takes a literal color */}
         <meta name="theme-color" content="#FFFFFF" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
@@ -181,10 +182,7 @@ export function ErrorBoundary() {
   return (
     <Empty className="min-h-100">
       <EmptyHeader>
-        <EmptyMedia
-          variant="icon"
-          className="bg-destructive/10 text-destructive rounded-full"
-        >
+        <EmptyMedia variant="destructive">
           <AlertTriangle />
         </EmptyMedia>
         <EmptyTitle>
@@ -210,15 +208,13 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <div className="flex min-h-dvh items-center justify-center">
       <div className="text-center">
         <div
           className="inline-block size-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"
           role="status"
         >
-          <span className="absolute! -m-px! size-px! overflow-hidden! border-0! p-0! whitespace-nowrap! [clip:rect(0,0,0,0)]!">
-            {t("loading")}
-          </span>
+          <span className="sr-only">{t("loading")}</span>
         </div>
         <p className="mt-4 text-gray-600">{t("loading")}</p>
       </div>
