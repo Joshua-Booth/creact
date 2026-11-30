@@ -32,6 +32,8 @@ Both come from `mise.toml` vars, and `mise.local.toml` can change them.
 | `VITE_POSTHOG_KEY`  | Optional | Optional | [PostHog project API key] for analytics                |
 | `VITE_POSTHOG_HOST` | Optional | Optional | PostHog API host (default: `https://us.i.posthog.com`) |
 
+In development and test, an unset `SESSION_SECRET` falls back to a placeholder. Anywhere else the app won't start without it, even when `NODE_ENV` isn't set.
+
 To skip the check, for example in Storybook or a test runner, set `SKIP_ENV_VALIDATION=1`.
 
 ## Worktrees
