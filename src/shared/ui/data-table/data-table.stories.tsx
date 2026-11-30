@@ -1,6 +1,6 @@
 import { withI18n } from "@/storybook/decorators/with-i18n";
 import preview from "@/storybook/preview";
-import { NuqsAdapter } from "nuqs/adapters/react-router/v7";
+import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 
 import { ActionBarDemo } from "./demo/action-bar-demo";
@@ -20,10 +20,13 @@ const meta = preview.meta({
   component: DataTableDemo,
   decorators: [
     withI18n,
+    // Keep URL state in memory per story. The React Router adapter writes to
+    // the real window URL, which every story in a test run shares, so filters
+    // and sorting from one test leaked into the next.
     (Story) => (
-      <NuqsAdapter>
+      <NuqsTestingAdapter hasMemory>
         <Story />
-      </NuqsAdapter>
+      </NuqsTestingAdapter>
     ),
   ],
   parameters: {
@@ -434,58 +437,62 @@ AllFilters.test(
   }
 );
 
+// Unlike the Clear button inside the popover, the toolbar's Clear button
+// renders only while the Progress filter holds a value.
+function queryProgressClearButton(canvasElement: HTMLElement) {
+  return canvasElement.querySelector(
+    '[data-slot="data-table-toolbar"] button[aria-label="Clear Progress filter"]'
+  );
+}
+
+// The toolbar's Budget filter is a number input too, so query the range
+// inputs inside the popover this returns, not the whole document.
+async function openProgressFilter(canvasElement: HTMLElement) {
+  const progressButton = [
+    ...canvasElement.querySelectorAll<HTMLElement>(
+      '[data-slot="data-table-toolbar"] button.border-dashed'
+    ),
+  ].find((btn) => btn.textContent.includes("Progress"));
+
+  if (!progressButton) throw new Error("Expected Progress filter button");
+
+  await userEvent.click(progressButton);
+
+  return waitFor(async () => {
+    const popover = canvasElement.ownerDocument.querySelector<HTMLElement>(
+      '[data-slot="popover-content"]'
+    );
+
+    if (!popover) throw new Error("Expected popover content");
+
+    const inputs = popover.querySelectorAll('input[type="number"]');
+
+    await expect(inputs).toHaveLength(2);
+
+    return popover;
+  });
+}
+
 AllFilters.test(
   "should open and interact with slider filter (Progress)",
   async ({ canvasElement, step }) => {
-    await step("click Progress filter button to open popover", async () => {
-      const filterButtons = canvasElement.querySelectorAll(
-        '[data-slot="data-table-toolbar"] button.border-dashed'
-      );
+    const popover = await openProgressFilter(canvasElement);
 
-      let progressButton: HTMLElement | null = null;
+    const fromInput = popover.querySelector('input[type="number"]');
 
-      for (const btn of filterButtons) {
-        if (btn.textContent.includes("Progress")) {
-          progressButton = btn as HTMLElement;
-
-          break;
-        }
-      }
-
-      if (!progressButton) throw new Error("Expected Progress filter button");
-
-      await userEvent.click(progressButton);
-
-      await waitFor(async () => {
-        const inputs = canvasElement.ownerDocument.querySelectorAll(
-          'input[type="number"]'
-        );
-
-        await expect(inputs.length).toBeGreaterThanOrEqual(2);
-      });
-    });
+    if (!fromInput) throw new Error("Expected from input");
 
     await step("modify the from input", async () => {
-      const inputs = canvasElement.ownerDocument.querySelectorAll(
-        'input[type="number"]'
-      );
-
-      const fromInput = inputs[0];
-
-      if (!fromInput) throw new Error("Expected from input");
-
       await userEvent.clear(fromInput);
 
       await userEvent.type(fromInput, "25");
     });
 
-    await step("verify Clear button exists", async () => {
+    await step("verify the filter applies", async () => {
       await waitFor(async () => {
-        const clearBtn = canvasElement.ownerDocument.querySelector(
-          'button[aria-label*="Clear"]'
-        );
+        await expect(fromInput).toHaveValue(25);
 
-        await expect(clearBtn).not.toBeNull();
+        await expect(queryProgressClearButton(canvasElement)).not.toBeNull();
       });
     });
   }
@@ -684,51 +691,22 @@ AllFilters.test(
 AllFilters.test(
   "should accept value in slider To input",
   async ({ canvasElement, step }) => {
-    await step("open Progress slider filter", async () => {
-      const filterButtons = canvasElement.querySelectorAll(
-        '[data-slot="data-table-toolbar"] button.border-dashed'
-      );
+    const popover = await openProgressFilter(canvasElement);
 
-      let progressButton: HTMLElement | null = null;
+    const toInput = popover.querySelectorAll('input[type="number"]')[1];
 
-      for (const btn of filterButtons) {
-        if (btn.textContent.includes("Progress")) {
-          progressButton = btn as HTMLElement;
-
-          break;
-        }
-      }
-
-      if (!progressButton) throw new Error("Expected Progress filter button");
-
-      await userEvent.click(progressButton);
-
-      await waitFor(async () => {
-        const popover = canvasElement.ownerDocument.querySelector(
-          '[data-slot="popover-content"]'
-        );
-
-        const inputs = popover?.querySelectorAll('input[type="number"]');
-
-        await expect(inputs?.length).toBeGreaterThanOrEqual(2);
-      });
-    });
+    if (!toInput) throw new Error("Expected To input");
 
     await step("modify the To input", async () => {
-      const popover = canvasElement.ownerDocument.querySelector(
-        '[data-slot="popover-content"]'
-      );
-
-      if (!popover) throw new Error("Expected popover content");
-
-      const inputs = popover.querySelectorAll('input[type="number"]');
-      const toInput = inputs[1];
-
-      if (!toInput) throw new Error("Expected To input");
-
       await userEvent.clear(toInput);
 
       await userEvent.type(toInput, "75");
+
+      await waitFor(async () => {
+        await expect(toInput).toHaveValue(75);
+
+        await expect(queryProgressClearButton(canvasElement)).not.toBeNull();
+      });
     });
   }
 );
@@ -736,66 +714,33 @@ AllFilters.test(
 AllFilters.test(
   "should clear slider filter via Clear button in popover",
   async ({ canvasElement, step }) => {
-    await step("open Progress slider and modify from input", async () => {
-      const filterButtons = canvasElement.querySelectorAll(
-        '[data-slot="data-table-toolbar"] button.border-dashed'
-      );
+    const popover = await openProgressFilter(canvasElement);
 
-      let progressButton: HTMLElement | null = null;
-
-      for (const btn of filterButtons) {
-        if (btn.textContent.includes("Progress")) {
-          progressButton = btn as HTMLElement;
-
-          break;
-        }
-      }
-
-      if (!progressButton) throw new Error("Expected Progress filter button");
-
-      await userEvent.click(progressButton);
-
-      await waitFor(async () => {
-        const popover = canvasElement.ownerDocument.querySelector(
-          '[data-slot="popover-content"]'
-        );
-
-        const inputs = popover?.querySelectorAll('input[type="number"]');
-
-        await expect(inputs?.length).toBeGreaterThanOrEqual(2);
-      });
-
-      const popover = canvasElement.ownerDocument.querySelector(
-        '[data-slot="popover-content"]'
-      );
-
-      if (!popover) throw new Error("Expected popover content");
-
-      const inputs = popover.querySelectorAll('input[type="number"]');
-      const fromInput = inputs[0];
+    await step("modify the from input", async () => {
+      const fromInput = popover.querySelector('input[type="number"]');
 
       if (!fromInput) throw new Error("Expected from input");
 
       await userEvent.clear(fromInput);
 
       await userEvent.type(fromInput, "25");
+
+      await waitFor(async () => {
+        await expect(queryProgressClearButton(canvasElement)).not.toBeNull();
+      });
     });
 
     await step("click Clear button inside the popover", async () => {
-      const popover = canvasElement.ownerDocument.querySelector(
-        '[data-slot="popover-content"]'
-      );
-
-      if (!popover) throw new Error("Expected popover content");
-
-      const popoverScope = within(popover as HTMLElement);
-
-      const clearBtn = popoverScope.getByRole("button", {
+      const clearBtn = within(popover).getByRole("button", {
         name: /clear progress filter/i,
       });
 
       // fireEvent bypasses pointer-events check on popover overlay
       await fireEvent.click(clearBtn);
+
+      await waitFor(async () => {
+        await expect(queryProgressClearButton(canvasElement)).toBeNull();
+      });
     });
   }
 );
