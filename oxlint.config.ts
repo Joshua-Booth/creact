@@ -2,7 +2,6 @@
 // file's directory, so a config in config/ couldn't ignore src/, public/, etc.
 import eslintReact from "@eslint-react/eslint-plugin";
 import landminesRecommended from "@interfere/landmines/configs/recommended.json" with { type: "json" };
-import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 import jsdoc from "eslint-plugin-jsdoc";
 import reactYouMightNotNeedAnEffect from "eslint-plugin-react-you-might-not-need-an-effect";
 import sonarjs from "eslint-plugin-sonarjs";
@@ -11,6 +10,7 @@ import zod from "eslint-plugin-zod";
 import { defineConfig } from "oxlint";
 
 import landminesAllow from "./config/landmines-allow.json" with { type: "json" };
+import { styling } from "./oxlint.styling.ts";
 
 type Rules = NonNullable<Parameters<typeof defineConfig>[0]["rules"]>;
 
@@ -80,8 +80,7 @@ export default defineConfig({
 
   settings: {
     ...eslintReact.configs["strict-typescript"].settings,
-    // Plugin settings aren't supported inside overrides, so they live here.
-    "better-tailwindcss": { entryPoint: "src/app/styles/globals.css" },
+    ...styling.settings,
   },
 
   rules: {
@@ -603,24 +602,7 @@ export default defineConfig({
       },
     },
 
-    {
-      files: ["**/*.tsx"],
-      jsPlugins: ["eslint-plugin-better-tailwindcss"],
-      rules: {
-        ...betterTailwindcss.configs.recommended.rules,
-        "better-tailwindcss/no-conflicting-classes": "error",
-        "better-tailwindcss/no-duplicate-classes": "error",
-        "better-tailwindcss/no-deprecated-classes": "error",
-        "better-tailwindcss/no-unknown-classes": [
-          "warn",
-          { ignore: ["^cn-", "^toaster$"] },
-        ],
-        "better-tailwindcss/enforce-consistent-class-order": "off",
-        "better-tailwindcss/enforce-consistent-line-wrapping": "off",
-        "better-tailwindcss/enforce-canonical-classes": "warn",
-        "better-tailwindcss/enforce-shorthand-classes": "warn",
-      },
-    },
+    ...styling.overrides,
 
     {
       files: ["**/*.{ts,tsx}"],
