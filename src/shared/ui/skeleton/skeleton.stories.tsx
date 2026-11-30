@@ -40,7 +40,7 @@ export const Default = meta.story({
 export const Avatar = meta.story({
   render: (args) => (
     <div className="flex w-fit items-center gap-4">
-      <Skeleton {...args} className="size-10 shrink-0 rounded-full" />
+      <Skeleton {...args} shape="circle" className="size-10 shrink-0" />
       <div className="grid gap-2">
         <Skeleton {...args} className="h-4 w-[150px]" />
         <Skeleton {...args} className="h-4 w-[100px]" />

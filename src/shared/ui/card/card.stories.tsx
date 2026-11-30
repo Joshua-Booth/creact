@@ -127,6 +127,26 @@ export const Small = meta.story({
 });
 
 /**
+ * A card using `size="flush"`, so its content runs to the edges, for a split
+ * layout like the login page's.
+ */
+export const Flush = meta.story({
+  render: (args) => (
+    <Card {...args} size="flush" className="mx-auto w-full max-w-2xl">
+      <CardContent className="grid md:grid-cols-2">
+        <div className="grid gap-2 p-6">
+          <CardTitle>Welcome back</CardTitle>
+          <CardDescription>
+            Sign in to pick up where you left off.
+          </CardDescription>
+        </div>
+        <div className="bg-brand hidden md:block" />
+      </CardContent>
+    </Card>
+  ),
+});
+
+/**
  * A card with a cover image, overlay, badge via `CardAction`, and a
  * call-to-action footer.
  */
