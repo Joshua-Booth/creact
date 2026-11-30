@@ -119,6 +119,8 @@ Oxlint runs type-aware rules through `oxlint-tsgolint`, and ESLint plugins with 
 - most of `eslint-plugin-n`, as tsc and knip cover missing and extra imports
 - `unicorn/consistent-destructuring` and `unicorn/prefer-switch`
 
+[outtrue](https://www.npmjs.com/package/outtrue) checks `.tsx` files against the design system. A `className` on a primitive from `src/shared/ui` may only place it, colors and lengths come from theme tokens, and an icon-only button needs an `aria-label`. When a primitive needs to look different, add a variant to it rather than restyling it where it's used. The primitives themselves and the stories may restyle freely. The setup is in `oxlint.styling.ts`, next to the Tailwind rules.
+
 Note: Oxfmt has no equivalent of `prettier-plugin-classnames`, so long Tailwind class strings stay on one line. If you wrap a class string by hand, `mise run format` may need a second run before `format:check` passes.
 
 ## Other tasks
