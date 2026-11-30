@@ -11,6 +11,29 @@ const serverEnv: Record<string, string | undefined> =
 // Typed alias avoids `any` from Vite's catch-all `ImportMetaEnv` index signature.
 const clientEnv = import.meta.env as Record<string, string | undefined>;
 
+// Prefer the runtime NODE_ENV over Vite's MODE, so SSR follows the actual
+// process environment. MODE is baked into both bundles at build time, so a
+// production build started without NODE_ENV still resolves to production.
+const nodeEnv = serverEnv.NODE_ENV ?? clientEnv.MODE;
+
+/**
+ * Picks the secret that signs session cookies. Development and test fall back
+ * to a placeholder, so the app boots without a .env file. Anywhere else the
+ * secret must be set, because the placeholder is public. That includes a
+ * production build run without NODE_ENV.
+ * @param secret - The SESSION_SECRET variable, if set
+ * @param mode - The resolved NODE_ENV
+ * @returns The secret, or undefined so validation fails
+ */
+export function sessionSecret(
+  secret: string | undefined,
+  mode: string | undefined
+) {
+  const isLocal = mode === "development" || mode === "test";
+
+  return secret ?? (isLocal ? "dev-secret-change-in-production" : undefined);
+}
+
 export const env = createEnv({
   clientPrefix: "VITE_",
 
@@ -35,17 +58,9 @@ export const env = createEnv({
   },
 
   runtimeEnv: {
-    // Falls back to a dev-only placeholder so the app boots without a .env
-    // file in development/CI. In production the var must be set explicitly.
-    SESSION_SECRET:
-      serverEnv.SESSION_SECRET ??
-      (serverEnv.NODE_ENV === "production"
-        ? undefined
-        : "dev-secret-change-in-production"),
+    SESSION_SECRET: sessionSecret(serverEnv.SESSION_SECRET, nodeEnv),
     SENTRY_DSN: serverEnv.SENTRY_DSN,
-    // Prefer runtime NODE_ENV (server) over build-time MODE (client) so
-    // SSR respects the actual process environment, not the Vite build mode.
-    NODE_ENV: serverEnv.NODE_ENV ?? clientEnv.MODE,
+    NODE_ENV: nodeEnv,
     VITE_API_ROOT_URL: clientEnv.VITE_API_ROOT_URL,
     VITE_PUBLIC_URL: clientEnv.VITE_PUBLIC_URL,
     VITE_PORT: clientEnv.VITE_PORT,
