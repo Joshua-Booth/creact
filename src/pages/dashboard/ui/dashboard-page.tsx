@@ -21,7 +21,7 @@ function DashboardSkeleton() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4">
-            <Skeleton className="size-10 rounded-full" />
+            <Skeleton shape="circle" className="size-10" />
             <div className="space-y-1.5">
               <Skeleton className="h-4 w-28" />
               <Skeleton className="h-4 w-40" />

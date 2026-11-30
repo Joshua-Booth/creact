@@ -30,8 +30,8 @@ export function SignupPage() {
   return (
     <main className="bg-muted flex min-h-svh items-center justify-center p-6 md:p-10">
       <div className="w-full max-w-sm md:max-w-4xl">
-        <Card className="overflow-hidden p-0">
-          <CardContent className="grid p-0 md:grid-cols-2">
+        <Card size="flush">
+          <CardContent className="grid md:grid-cols-2">
             <form
               onSubmit={(e) => void onSubmit(e)}
               noValidate
@@ -144,7 +144,7 @@ export function SignupPage() {
                 </div>
               </FieldGroup>
             </form>
-            <div className="relative hidden bg-[#5f51fc] md:block">
+            <div className="bg-brand relative hidden md:block">
               <Link
                 to={href("/")}
                 className="absolute inset-0 flex items-center justify-center"
