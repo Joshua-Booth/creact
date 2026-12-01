@@ -24,8 +24,8 @@ const nodeEnv = unlessEmpty(serverEnv.NODE_ENV) ?? clientEnv.MODE;
 
 /**
  * Picks the secret that signs session cookies. Development and test fall back
- * to a placeholder, so the app boots without a .env file. Anywhere else the
- * secret must be set, because the placeholder is public. That includes a
+ * to a placeholder, so the app boots without the secret in .env. Anywhere else
+ * the secret must be set, because the placeholder is public. That includes a
  * production build run without NODE_ENV.
  * @param secret - The SESSION_SECRET variable, if set
  * @param mode - The resolved NODE_ENV

@@ -92,4 +92,22 @@ describe("env on import", () => {
       expect(loaded).toBe(PLACEHOLDER);
     });
   });
+
+  describe("in a production build with an empty NODE_ENV", () => {
+    let loaded: string | undefined;
+
+    beforeAll(async () => {
+      const { env } = await loadEnv({
+        MODE: "production",
+        NODE_ENV: "",
+        SESSION_SECRET: "real-secret",
+      });
+
+      loaded = env.NODE_ENV;
+    });
+
+    it("resolves to production from the build mode", () => {
+      expect(loaded).toBe("production");
+    });
+  });
 });
