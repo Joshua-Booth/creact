@@ -235,8 +235,8 @@ importers:
         specifier: ^1.53.2
         version: 1.53.2
       i18next:
-        specifier: ^27.2.9
-        version: 27.2.9(@typescript/typescript6@6.0.2)
+        specifier: ^27.2.10
+        version: 27.2.10(@typescript/typescript6@6.0.2)
       i18next-browser-languagedetector:
         specifier: ^8.3.1
         version: 8.3.1
@@ -275,7 +275,7 @@ importers:
         version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
       react-i18next:
         specifier: ^18.0.3
-        version: 18.0.3(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(i18next@27.2.9(@typescript/typescript6@6.0.2))(react@19.3.1)
+        version: 18.0.3(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(i18next@27.2.10(@typescript/typescript6@6.0.2))(react@19.3.1)
       react-resizable-panels:
         specifier: ^4.24.2
         version: 4.24.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -287,7 +287,7 @@ importers:
         version: 3.11.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1)
       remix-i18next:
         specifier: ^8.0.0
-        version: 8.0.0(i18next@27.2.9(@typescript/typescript6@6.0.2))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 8.0.0(i18next@27.2.10(@typescript/typescript6@6.0.2))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       remix-themes:
         specifier: ^2.0.4
         version: 2.0.4(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
@@ -6325,8 +6325,8 @@ packages:
     resolution: {integrity: sha512-M+FOEvd8pPwGoR++gn/4n2kOi6aEIGY5IK+WaFxxkpc/O3zZIpNzlhzJqBRuNg6YI3GGMNx9Mx/vgxtpP5XI+Q==}
     engines: {node: '>=22.0.0'}
 
-  i18next@27.2.9:
-    resolution: {integrity: sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==}
+  i18next@27.2.10:
+    resolution: {integrity: sha512-v2hQPOZ4yvfhK5CNyXevVjneTX85rDxgTKSV96tftmp89yrF1MEFIDV0i6jYKEnzR3lnWDe62HktDFy6624/UQ==}
     engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
@@ -14694,7 +14694,7 @@ snapshots:
 
   i18next-fetch-backend@8.0.0: {}
 
-  i18next@27.2.9(@typescript/typescript6@6.0.2):
+  i18next@27.2.10(@typescript/typescript6@6.0.2):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
@@ -16341,10 +16341,10 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-i18next@18.0.3(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(i18next@27.2.9(@typescript/typescript6@6.0.2))(react@19.3.1):
+  react-i18next@18.0.3(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(i18next@27.2.10(@typescript/typescript6@6.0.2))(react@19.3.1):
     dependencies:
       html-parse-stringify: 4.0.1
-      i18next: 27.2.9(@typescript/typescript6@6.0.2)
+      i18next: 27.2.10(@typescript/typescript6@6.0.2)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -16607,9 +16607,9 @@ snapshots:
       mdast-util-to-markdown: 2.2.4
       unified: 11.0.5
 
-  remix-i18next@8.0.0(i18next@27.2.9(@typescript/typescript6@6.0.2))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  remix-i18next@8.0.0(i18next@27.2.10(@typescript/typescript6@6.0.2))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
-      i18next: 27.2.9(@typescript/typescript6@6.0.2)
+      i18next: 27.2.10(@typescript/typescript6@6.0.2)
       react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   remix-themes@2.0.4(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
