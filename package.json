@@ -7,7 +7,7 @@
   "author": "Joshua Booth",
   "private": true,
   "license": "0BSD",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.24.0",
   "scripts": {
     "prepare": "husky || true",
     "build": "react-router build"
