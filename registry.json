@@ -1151,7 +1151,7 @@
       "title": "I18n",
       "description": "creact's English strings for i18next, in the common, components and validation namespaces, and initI18n() to load them. creact apps have these already.",
       "dependencies": [
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "react-i18next@^18.0.3"
       ],
       "registryDependencies": [
@@ -1370,23 +1370,23 @@
       "description": "creact Oxlint and Oxfmt config: type-aware TypeScript, React, a11y, sonarjs, unicorn, JSDoc, Tailwind class and design-system checks, plus import sorting.",
       "devDependencies": [
         "@eslint-community/eslint-plugin-eslint-comments@^4.8.1",
-        "@eslint-react/eslint-plugin@^5.30.6",
+        "@eslint-react/eslint-plugin@^5.30.7",
         "@interfere/landmines@^0.3.1",
         "eslint-plugin-barrel-files@^3.0.1",
         "eslint-plugin-better-tailwindcss@^4.11.0",
         "eslint-plugin-check-file@^3.3.2",
         "eslint-plugin-depend@^1.5.0",
-        "eslint-plugin-jsdoc@^65.5.5",
+        "eslint-plugin-jsdoc@^65.6.0",
         "eslint-plugin-perfectionist@^5.14.0",
         "eslint-plugin-react-you-might-not-need-an-effect@^1.3.3",
         "eslint-plugin-security@^4.2.1",
         "eslint-plugin-sonarjs@^4.2.3",
         "eslint-plugin-storybook@^10.6.9",
-        "eslint-plugin-zod@^5.3.0",
+        "eslint-plugin-zod@^5.4.0",
         "outtrue@^0.2.2",
         "oxfmt@^0.80.0",
         "oxlint@^1.95.0",
-        "oxlint-tsgolint@^7.0.2008"
+        "oxlint-tsgolint@^7.0.2009"
       ],
       "files": [
         {
@@ -1589,7 +1589,7 @@
       "title": "Needs I18next",
       "description": "Host app setup for items that use i18next and react-i18next.",
       "dependencies": [
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "react-i18next@^18.0.3"
       ],
       "docs": "creact components read their labels from i18next. creact apps already load them. Elsewhere, add Joshua-Booth/creact/i18n and call initI18n() from @/shared/i18n once before rendering. Without it, labels show their keys."
@@ -1909,7 +1909,7 @@
       "description": "Animated loading spinner icon with an accessible translated label.",
       "dependencies": [
         "cn@^0.5.2",
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "lucide-react@^1.80.0"
       ],
       "registryDependencies": [
@@ -1949,7 +1949,7 @@
         "@tailwindcss/vite@^4.3.5",
         "@vitest/browser-playwright@5.1.2",
         "@vueless/storybook-dark-mode@^10.0.8",
-        "msw@^3.0.7",
+        "msw@^3.0.8",
         "msw-storybook-addon@^3.0.3",
         "remark-gfm@^4.0.1",
         "storybook@^10.6.9",
