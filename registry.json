@@ -1949,7 +1949,7 @@
         "@tailwindcss/vite@^4.3.5",
         "@vitest/browser-playwright@5.1.2",
         "@vueless/storybook-dark-mode@^10.0.8",
-        "msw@^3.0.7",
+        "msw@^3.0.8",
         "msw-storybook-addon@^3.0.3",
         "remark-gfm@^4.0.1",
         "storybook@^10.6.9",
