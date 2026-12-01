@@ -4,4 +4,4 @@ publish = "dist/client"
 
 [build.environment]
 NODE_VERSION = "26.13.1"
-PNPM_VERSION = "12.15.0"
+PNPM_VERSION = "12.24.0"
