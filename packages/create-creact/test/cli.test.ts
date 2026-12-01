@@ -26,6 +26,7 @@ import {
   STATE_FILE,
 } from "../src/layer.ts";
 import { withoutGitContext } from "../src/shell.ts";
+import { BTS } from "../src/stacks.ts";
 import { recordState, tempDir, upstreamBase } from "./helpers.ts";
 
 const MAIN = path.join(import.meta.dirname, "../src/main.ts");
@@ -165,7 +166,7 @@ describe("main", () => {
 
     t.assert.ok(
       result.stderr.startsWith(
-        "create-creact: create-better-t-stack@3.49.0 finished without writing apps/web/tsconfig.json, so its output changed shape. Fix it and run the same command again.\n"
+        `create-creact: ${BTS} finished without writing apps/web/tsconfig.json, so its output changed shape. Fix it and run the same command again.\n`
       ),
       result.stderr
     );

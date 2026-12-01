@@ -1,6 +1,6 @@
 import type { Built, Feature, ProjectName } from "./options.ts";
 
-export const BTS = "create-better-t-stack@3.49.0";
+export const BTS = "create-better-t-stack@3.49.2";
 
 export interface Stack {
   readonly label: string;
