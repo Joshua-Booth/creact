@@ -1,5 +1,5 @@
 {
-  "extends": "../config/tsconfig.json",
+  "extends": "../tsconfig.json",
   "include": [
     "./vitest.config.ts",
     "./vitest.shims.d.ts",
