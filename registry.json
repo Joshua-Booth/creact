@@ -1151,7 +1151,7 @@
       "title": "I18n",
       "description": "creact's English strings for i18next, in the common, components and validation namespaces, and initI18n() to load them. creact apps have these already.",
       "dependencies": [
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "react-i18next@^18.0.3"
       ],
       "registryDependencies": [
@@ -1589,7 +1589,7 @@
       "title": "Needs I18next",
       "description": "Host app setup for items that use i18next and react-i18next.",
       "dependencies": [
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "react-i18next@^18.0.3"
       ],
       "docs": "creact components read their labels from i18next. creact apps already load them. Elsewhere, add Joshua-Booth/creact/i18n and call initI18n() from @/shared/i18n once before rendering. Without it, labels show their keys."
@@ -1909,7 +1909,7 @@
       "description": "Animated loading spinner icon with an accessible translated label.",
       "dependencies": [
         "cn@^0.5.2",
-        "i18next@^27.2.9",
+        "i18next@^27.2.10",
         "lucide-react@^1.80.0"
       ],
       "registryDependencies": [
@@ -1949,7 +1949,7 @@
         "@tailwindcss/vite@^4.3.5",
         "@vitest/browser-playwright@5.1.2",
         "@vueless/storybook-dark-mode@^10.0.8",
-        "msw@^3.0.7",
+        "msw@^3.0.8",
         "msw-storybook-addon@^3.0.3",
         "remark-gfm@^4.0.1",
         "storybook@^10.6.9",
