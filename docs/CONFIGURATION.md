@@ -32,7 +32,7 @@ Both come from `mise.toml` vars, and `mise.local.toml` can change them.
 | `VITE_POSTHOG_KEY`  | Optional | Optional | [PostHog project API key] for analytics                |
 | `VITE_POSTHOG_HOST` | Optional | Optional | PostHog API host (default: `https://us.i.posthog.com`) |
 
-When `NODE_ENV` is `development` or `test`, an unset `SESSION_SECRET` falls back to a placeholder. Anywhere else the app won't start without it, including a production build started without `NODE_ENV`. Tasks run through mise get `NODE_ENV=development` from `mise.toml`, so they use the placeholder.
+When `NODE_ENV` is `development` or `test`, an unset or empty `SESSION_SECRET` falls back to a placeholder. Anywhere else the app won't start without it, including a production build started without `NODE_ENV`. Tasks run through mise get `NODE_ENV=development` from `mise.toml`, so they use the placeholder.
 
 To skip the check, for example in Storybook or a test runner, set `SKIP_ENV_VALIDATION=1`.
 

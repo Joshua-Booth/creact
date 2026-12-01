@@ -11,10 +11,16 @@ const serverEnv: Record<string, string | undefined> =
 // Typed alias avoids `any` from Vite's catch-all `ImportMetaEnv` index signature.
 const clientEnv = import.meta.env as Record<string, string | undefined>;
 
+// emptyStringAsUndefined reads an empty variable as unset, the way .env.example
+// leaves them, but only after runtimeEnv is built. The fallbacks below run
+// first, so they read through this to agree with it.
+const unlessEmpty = (value: string | undefined) =>
+  value === "" ? undefined : value;
+
 // Prefer the runtime NODE_ENV over Vite's MODE, so SSR follows the actual
 // process environment. MODE is baked into both bundles at build time, so a
 // production build started without NODE_ENV still resolves to production.
-const nodeEnv = serverEnv.NODE_ENV ?? clientEnv.MODE;
+const nodeEnv = unlessEmpty(serverEnv.NODE_ENV) ?? clientEnv.MODE;
 
 /**
  * Picks the secret that signs session cookies. Development and test fall back
@@ -58,7 +64,10 @@ export const env = createEnv({
   },
 
   runtimeEnv: {
-    SESSION_SECRET: sessionSecret(serverEnv.SESSION_SECRET, nodeEnv),
+    SESSION_SECRET: sessionSecret(
+      unlessEmpty(serverEnv.SESSION_SECRET),
+      nodeEnv
+    ),
     SENTRY_DSN: serverEnv.SENTRY_DSN,
     NODE_ENV: nodeEnv,
     VITE_API_ROOT_URL: clientEnv.VITE_API_ROOT_URL,

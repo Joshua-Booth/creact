@@ -24,47 +24,72 @@ describe("sessionSecret", () => {
   );
 });
 
-// env parses its variables once, on import, so this loads a fresh copy as a
-// production build started without NODE_ENV or SESSION_SECRET would.
-describe("env in a production build without NODE_ENV", () => {
-  let loadError: unknown;
-  let loggedErrors: unknown[][] = [];
+// env parses its variables once, on import, so each case loads a fresh copy.
+async function loadEnv(vars: Record<string, string | undefined>) {
+  vi.unstubAllEnvs();
 
-  beforeAll(async () => {
-    const errorLog = vi.spyOn(console, "error");
+  vi.stubEnv("SKIP_ENV_VALIDATION", "0");
 
-    vi.stubEnv("SKIP_ENV_VALIDATION", "0");
+  for (const [name, value] of Object.entries(vars)) vi.stubEnv(name, value);
 
-    vi.stubEnv("MODE", "production");
+  vi.resetModules();
 
-    vi.stubEnv("NODE_ENV", undefined);
+  return import("./env");
+}
 
-    vi.stubEnv("SESSION_SECRET", undefined);
-
-    vi.resetModules();
-
-    try {
-      await import("./env");
-    } catch (error) {
-      loadError = error;
-    }
-
-    // restoreMocks clears the spy before each test, so keep its calls now.
-    loggedErrors = [...errorLog.mock.calls];
-  });
-
+describe("env on import", () => {
   afterAll(() => {
     vi.unstubAllEnvs();
 
     vi.resetModules();
   });
 
-  it("fails on SESSION_SECRET instead of using the placeholder", () => {
-    const issues = loggedErrors.flat().find(Array.isArray) as
-      | { path: unknown[] }[]
-      | undefined;
+  describe("in a production build without NODE_ENV", () => {
+    let loadError: unknown;
+    let loggedErrors: unknown[][] = [];
 
-    expect(loadError).toBeInstanceOf(Error);
-    expect(issues?.map((issue) => issue.path)).toEqual([["SESSION_SECRET"]]);
+    beforeAll(async () => {
+      const errorLog = vi.spyOn(console, "error");
+
+      try {
+        await loadEnv({
+          MODE: "production",
+          NODE_ENV: undefined,
+          SESSION_SECRET: undefined,
+        });
+      } catch (error) {
+        loadError = error;
+      }
+
+      // restoreMocks clears the spy before each test, so keep its calls now.
+      loggedErrors = [...errorLog.mock.calls];
+    });
+
+    it("fails on SESSION_SECRET instead of using the placeholder", () => {
+      const issues = loggedErrors.flat().find(Array.isArray) as
+        | { path: unknown[] }[]
+        | undefined;
+
+      expect(loadError).toBeInstanceOf(Error);
+      expect(issues?.map((issue) => issue.path)).toEqual([["SESSION_SECRET"]]);
+    });
+  });
+
+  // A .env copied from .env.example sets SESSION_SECRET to an empty string.
+  describe("in development with an empty SESSION_SECRET", () => {
+    let loaded: string | undefined;
+
+    beforeAll(async () => {
+      const { env } = await loadEnv({
+        NODE_ENV: "development",
+        SESSION_SECRET: "",
+      });
+
+      loaded = env.SESSION_SECRET;
+    });
+
+    it("falls back to the placeholder", () => {
+      expect(loaded).toBe(PLACEHOLDER);
+    });
   });
 });
