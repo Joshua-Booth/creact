@@ -201,7 +201,9 @@ Note: Better-T-Stack's README still says Bun's env loading is turned off in `bun
 
 ## The Better-T-Stack pin
 
-`BTS` in `src/stacks.ts` pins `create-better-t-stack@3.49.2`. The StyleX path replaces Better-T-Stack's files by name and the overrides list its lint findings, so a new release can change what the layer has to do. With a pin, the scaffold matrix tests what people get. Package versions inside the project still float on Better-T-Stack's caret ranges.
+`BTS` in `src/stacks.ts` pins `create-better-t-stack@3.49.2`. The StyleX path replaces Better-T-Stack's files by name and the overrides list its lint findings, so a new release can change what the layer has to do.
+
+The pin alone doesn't hold the output still. Better-T-Stack takes its templates from `@better-t-stack/template-generator` on a caret range, so a new template release would reach people within a day, untested. create-creact runs Better-T-Stack with pnpm's `resolution-mode=time-based`, which holds each of its dependencies to the newest version out when the pinned release was published. pnpm's dlx cache doesn't know about that setting and would reuse an install made without it, so the run also sets `dlx-cache-max-age=0` and resolves afresh. With both settings, the output changes only when the pin does, so the scaffold matrix tests what people get. A security fix in one of Better-T-Stack's dependencies waits for the next bump too. Package versions inside the project still float on Better-T-Stack's caret ranges.
 
 A Renovate custom manager in `renovate.json` reads the pin and opens a bump PR of its own, which runs the scaffold matrix, as the workflow triggers on `packages/create-creact/**`. Each plan test fixture records the version it came from, so the plan tests fail on that PR until the fixtures are captured again. Renovate leaves the PR for review:
 
