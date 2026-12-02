@@ -284,7 +284,11 @@ async function outerRepo(
 
 // Better-T-Stack keeps a history of every project it makes in its data
 // directory under HOME (XDG_DATA_HOME on Linux), so it gets an empty one.
-// pnpm keeps the real HOME and its store.
+// pnpm keeps the real HOME and its store. Better-T-Stack takes its templates
+// from a package on a caret range, so the pin alone lets them change.
+// Time-based resolution holds every dependency to what was out when the
+// pinned release was published. The dlx cache would skip that, as it reuses
+// an install made without it, so this run resolves afresh.
 export async function obtainBase(
   staging: string,
   choices: Choices,
@@ -298,6 +302,8 @@ export async function obtainBase(
   await run(
     "pnpm",
     [
+      "--config.resolution-mode=time-based",
+      "--config.dlx-cache-max-age=0",
       `--package=${BTS}`,
       "dlx",
       "env",
