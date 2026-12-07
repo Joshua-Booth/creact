@@ -39,10 +39,12 @@ overrides:
   postcss-selector-parser: ">=7.1.7"
   # smol-toml: forces transitive knip onto patched >=1.9.0.
   smol-toml: ">=1.9.1"
-  # minimatch: forces transitive Stryker onto patched >=11.0.1
-  # (GHSA-g3hv-75wg-m249). glob 13 calls APIs minimatch 11 removed, so
-  # Storybook's docgen plugin moves to glob 14, which uses minimatch 11.
-  "@stryker-mutator/core>minimatch": ">=11.0.10"
+  # minimatch: forces every transitive copy (Stryker, eslint and its plugins,
+  # ts-morph, glob) onto patched >=11.0.10 (GHSA-3924-r96c-gp9w), which also
+  # covers GHSA-g3hv-75wg-m249 that first moved Stryker onto 11. Every copy in
+  # the tree is 11.x. glob 13 calls APIs minimatch 11 removed, so Storybook's
+  # docgen plugin moves to glob 14, which uses minimatch 11.
+  minimatch: ">=11.0.10"
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.6"
 
 auditConfig:
