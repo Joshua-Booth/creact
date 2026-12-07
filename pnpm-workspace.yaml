@@ -42,7 +42,7 @@ overrides:
   # minimatch: forces transitive Stryker onto patched >=11.0.1
   # (GHSA-g3hv-75wg-m249). glob 13 calls APIs minimatch 11 removed, so
   # Storybook's docgen plugin moves to glob 14, which uses minimatch 11.
-  "@stryker-mutator/core>minimatch": ">=11.0.1"
+  "@stryker-mutator/core>minimatch": ">=11.0.10"
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.6"
 
 auditConfig:
