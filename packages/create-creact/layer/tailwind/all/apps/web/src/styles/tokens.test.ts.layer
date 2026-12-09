@@ -5,12 +5,19 @@ import { describe, expect, it } from "{{vitest}}";
 
 const here = import.meta.dirname;
 
+// A token named in a comment isn't defined, and a brace in one isn't a block.
+function withoutComments(css: string): string {
+  return css.replaceAll(/\/\*[\s\S]*?\*\//g, "");
+}
+
 function declared(block: string): string[] {
   return block.match(/--[a-z][\w-]*(?=:)/g) ?? [];
 }
 
 describe("tokens", () => {
-  const css = readFileSync(path.join(here, "tokens.css"), "utf8");
+  const css = withoutComments(
+    readFileSync(path.join(here, "tokens.css"), "utf8")
+  );
   const [light = "", ...modes] = css.match(/\{[^{}]*\}/g) ?? [];
   const defined = new Set(declared(light));
 
@@ -24,9 +31,8 @@ describe("tokens", () => {
   });
 
   it("binds only tokens that tokens.css defines", () => {
-    const binding = readFileSync(
-      path.join(here, "tokens.tailwind.css"),
-      "utf8"
+    const binding = withoutComments(
+      readFileSync(path.join(here, "tokens.tailwind.css"), "utf8")
     );
     const bound = binding.match(/(?<=var\()--[\w-]+/g) ?? [];
     expect(bound).not.toHaveLength(0);

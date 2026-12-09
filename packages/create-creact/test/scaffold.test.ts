@@ -237,6 +237,11 @@ const DRIFTS: readonly Drift[] = [
     drift: (css) => css.replaceAll("--color-ink:", "--x-color-ink:"),
     leftover: "--color-ink",
   },
+  {
+    name: "a token renamed in the light block, with the old name and a brace left in a comment",
+    drift: (css) => css.replace("--color-ink:", "/* --color-ink: } */ --ink:"),
+    leftover: "--color-ink",
+  },
 ];
 
 const HOOKS_PATH: Readonly<Record<ToolchainId, string>> = {
