@@ -31,7 +31,9 @@ describe("tokens", () => {
   });
 
   it("binds only tokens that tokens.css defines", () => {
-    const binding = readFileSync(path.join(here, "tokens.stylex.ts"), "utf8");
+    const binding = withoutComments(
+      readFileSync(path.join(here, "tokens.stylex.ts"), "utf8")
+    ).replaceAll(/(?<!:)\/\/.*/g, "");
     const bound = binding.match(/(?<=var\()--[\w-]+/g) ?? [];
     expect(bound).not.toHaveLength(0);
     expect(bound.filter((name) => !defined.has(name))).toStrictEqual([]);

@@ -244,6 +244,17 @@ const DRIFTS: readonly Drift[] = [
   },
 ];
 
+// A binding left in a comment names a token that tokens.css no longer has.
+const COMMENTED_BINDING: Readonly<
+  Record<StylingId, readonly [string, string]>
+> = {
+  tailwind: ["tokens.tailwind.css", "/* --color-old: var(--color-gone); */"],
+  stylex: [
+    "tokens.stylex.ts",
+    '// old: "var(--color-gone)",\n/* older: "var(--color-lost)", */',
+  ],
+};
+
 const HOOKS_PATH: Readonly<Record<ToolchainId, string>> = {
   standalone: ".husky/_",
   "vite-plus": ".vite-hooks/_",
@@ -570,7 +581,7 @@ for (const [id, styling, monorepo, toolchain] of STACK_IDS.flatMap((stackId) =>
         t.assert.doesNotMatch(result.stdout + result.stderr, /close timed out/);
       });
 
-      it("fails the token test on a token that drifts in one mode block or by a prefix, naming it, and passes once it's back", (t: TestContext) => {
+      it("fails the token test on a token that drifts in one mode block or by a prefix, naming it, and passes once it's back, with a missing token bound only in a comment", (t: TestContext) => {
         const file = path.join(dir, SRC, "styles", "tokens.css");
         const tokens = readFileSync(file, "utf8");
 
@@ -589,9 +600,17 @@ for (const [id, styling, monorepo, toolchain] of STACK_IDS.flatMap((stackId) =>
           );
         }
 
+        const [bindingName, comment] = COMMENTED_BINDING[styling];
+        const bindingFile = path.join(dir, SRC, "styles", bindingName);
+        const binding = readFileSync(bindingFile, "utf8");
+
         writeFileSync(file, tokens);
 
+        writeFileSync(bindingFile, `${binding}\n${comment}\n`);
+
         const passed = sh(dir, "pnpm", ["run", "test"]);
+
+        writeFileSync(bindingFile, binding);
 
         t.assert.strictEqual(passed.status, 0, passed.stdout + passed.stderr);
       });
