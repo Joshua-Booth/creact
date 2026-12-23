@@ -102,12 +102,6 @@ export const CREACT_LOCK = {
     computedHash:
       "80161e6836b3b40f4e83730a290deb40ac14d877d38c97ad5f6d71be37ce74c3",
   },
-  "find-skills": {
-    source: "vercel-labs/skills",
-    skillPath: "skills/find-skills/SKILL.md",
-    computedHash:
-      "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf",
-  },
   "grill-me": {
     source: "mattpocock/skills",
     skillPath: "skills/productivity/grill-me/SKILL.md",
@@ -227,7 +221,6 @@ export const OVERLAYS: Readonly<Record<OverlayId, Overlay>> = {
       },
       skills: [
         "agent-browser",
-        "find-skills",
         "grill-me",
         "grilling",
         "systematic-debugging",
