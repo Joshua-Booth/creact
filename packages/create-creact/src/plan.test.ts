@@ -968,7 +968,7 @@ describe("apply", () => {
     t.assert.strictEqual(lstatSync(link, { throwIfNoEntry: false }), undefined);
 
     t.assert.strictEqual(
-      second.files[`${CLAUDE_SKILLS}/find-skills`],
+      second.files[`${CLAUDE_SKILLS}/grill-me`],
       "unchanged"
     );
   });
