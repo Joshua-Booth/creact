@@ -14,6 +14,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 
+import { toAdd } from "./additions.ts";
 import {
   type Choices,
   type ExtraId,
@@ -699,17 +700,14 @@ export async function apply(
       case "deps": {
         const pkg = await readJson(path.join(dir, op.manifest));
 
-        const present = new Set(
-          DEPENDENCY_MAPS.flatMap((key) => Object.keys(objectAt(pkg, key)))
+        const ranges = Object.fromEntries(
+          DEPENDENCY_MAPS.flatMap((key) => Object.entries(objectAt(pkg, key)))
         );
-
-        const absent = (names: readonly string[]) =>
-          names.filter((name) => !present.has(name));
 
         const addition = {
           manifest: op.manifest,
-          dependencies: absent(op.dependencies),
-          devDependencies: absent(op.devDependencies),
+          dependencies: toAdd(op.dependencies, ranges, files),
+          devDependencies: toAdd(op.devDependencies, ranges, files),
         };
 
         if (

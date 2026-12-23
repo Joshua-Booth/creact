@@ -237,6 +237,12 @@ function recorded(hashes: Readonly<Record<string, string>>): Prior {
   return { kind: "recorded", hashes };
 }
 
+function listingOuttrue(range: string): string {
+  return upstreamBase("next", {
+    "package.json": { devDependencies: { outtrue: range } },
+  });
+}
+
 describe("the fixtures", () => {
   it("come from the pinned Better-T-Stack, so a bump reruns capture-fixtures.ts", (t: TestContext) => {
     for (const stack of STACK_IDS) {
@@ -1038,6 +1044,46 @@ describe("apply", () => {
     const pkg = readJsonFile(dir, "package.json");
 
     t.assert.strictEqual((pkg.devDependencies as JsonObject).vitest, "^99.0.0");
+  });
+
+  it("upgrades outtrue below the major oxlint.styling.ts is written for, unless the project changed that file", async (t: TestContext) => {
+    const all = await ops("next", "tailwind");
+
+    const upgrades = async (dir: string, prior: Prior) =>
+      (await apply(dir, all, prior)).missing
+        .flatMap((addition) => addition.devDependencies)
+        .filter((name) => name.startsWith("outtrue"));
+
+    for (const range of ["^0.5.0", "~0.11.0", "0.2.2", "^0"]) {
+      const dir = listingOuttrue(range);
+
+      t.assert.deepStrictEqual(
+        await upgrades(dir, UPSTREAM_ONLY),
+        ["outtrue@^1"],
+        range
+      );
+    }
+
+    for (const range of ["^1.0.0", "^2.1.0", "catalog:", "latest", "*"]) {
+      const dir = listingOuttrue(range);
+
+      t.assert.deepStrictEqual(await upgrades(dir, UPSTREAM_ONLY), [], range);
+    }
+
+    const dir = listingOuttrue("^0.5.0");
+
+    const { hashes } = await apply(dir, all, UPSTREAM_ONLY);
+
+    t.assert.deepStrictEqual(await upgrades(dir, recorded(hashes)), [
+      "outtrue@^1",
+    ]);
+
+    writeFileSync(
+      path.join(dir, "oxlint.styling.ts"),
+      "// the project's own\n"
+    );
+
+    t.assert.deepStrictEqual(await upgrades(dir, recorded(hashes)), []);
   });
 
   it("writes nothing on a second run", async (t: TestContext) => {
