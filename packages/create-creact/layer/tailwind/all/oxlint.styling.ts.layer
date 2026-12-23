@@ -12,9 +12,9 @@ const shadcnComponentsAsWritten: Override = {
     "jsx-a11y/label-has-associated-control": "off",
     "jsx-a11y/click-events-have-key-events": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",
-    "design-system/no-important": "off",
-    "design-system/layout-only-classname": "off",
-    "design-system/no-raw-values": "off",
+    "outtrue/no-important": "off",
+    "outtrue/layout-only-classname": "off",
+    "outtrue/no-raw-values": "off",
   },
 };
 
@@ -32,8 +32,8 @@ const betterTStackClassesAsWritten: Override = {
     "apps/web/src/app/layout.tsx",
   ],
   rules: {
-    "design-system/no-raw-values": "off",
-    "design-system/no-template-classname": "off",
+    "outtrue/no-raw-values": "off",
+    "outtrue/no-template-classname": "off",
   },
 };
 
@@ -60,8 +60,9 @@ const registryMarkerClasses: Override = {
 export const styling = {
   settings: {
     "better-tailwindcss": { cwd: "apps/web", entryPoint: "src/index.css" },
-    "design-system": {
-      primitives: ["packages/ui/src/components", "@{{name}}/ui/components/"],
+    outtrue: {
+      primitives: ["src/components", "@{{name}}/ui/components/"],
+      alias: { "@/": "src/", "@{{name}}/ui/": "../../packages/ui/src/" },
     },
   },
   overrides: [
@@ -85,7 +86,8 @@ export const styling = {
       jsPlugins: designSystem.jsPlugins,
       rules: {
         ...(designSystem.rules as Rules),
-        "design-system/known-tokens": [
+        "outtrue/index-in-sync": "off",
+        "outtrue/known-tokens": [
           "error",
           {
             theme: [

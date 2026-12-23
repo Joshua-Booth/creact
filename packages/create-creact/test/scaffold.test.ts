@@ -140,7 +140,7 @@ interface Proof {
   readonly cssLacks: readonly RegExp[];
   readonly component: string;
   readonly badComponent: string;
-  readonly lintRule: string;
+  readonly lintRules: readonly string[];
 }
 
 const PROOF = {
@@ -155,11 +155,18 @@ const PROOF = {
     ].join("\n"),
     badComponent: [
       "export function Planted() {",
-      '  return <p className="p-2 p-4" />;',
+      "  return (",
+      '    <button className="p-2 p-4" type="button">',
+      "      Go",
+      "    </button>",
+      "  );",
       "}",
       "",
     ].join("\n"),
-    lintRule: "better-tailwindcss(no-conflicting-classes)",
+    lintRules: [
+      "better-tailwindcss(no-conflicting-classes)",
+      "outtrue(no-rebuilt-primitives)",
+    ],
   },
   stylex: {
     cssHas: [/@layer priority1/, /\{\s*color: ?var\(--color-accent\)/],
@@ -188,7 +195,7 @@ const PROOF = {
       "}",
       "",
     ].join("\n"),
-    lintRule: "@stylexjs(valid-shorthands)",
+    lintRules: ["@stylexjs(valid-shorthands)"],
   },
 } satisfies Record<StylingId, Proof>;
 
@@ -683,10 +690,11 @@ for (const [id, styling, monorepo, toolchain] of STACK_IDS.flatMap((stackId) =>
 
         t.assert.notStrictEqual(failed.status, 0);
 
-        t.assert.ok(
-          (failed.stdout + failed.stderr).includes(proof.lintRule),
-          failed.stdout + failed.stderr
-        );
+        const output = failed.stdout + failed.stderr;
+
+        for (const rule of proof.lintRules) {
+          t.assert.ok(output.includes(rule), `${rule} not in:\n${output}`);
+        }
 
         const passed = sh(dir, "pnpm", ["run", "lint"]);
 
