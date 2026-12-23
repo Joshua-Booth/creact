@@ -5,6 +5,29 @@ import designSystem from "outtrue/configs/recommended.json" with { type: "json" 
 type Override = NonNullable<OxlintConfig["overrides"]>[number];
 type Rules = NonNullable<Override["rules"]>;
 
+// outtrue reads a folder from the nearest package.json. In the shared settings,
+// "src/components" would make primitives of apps/web's own components too.
+const withOwnFolder: ["error", { primitives: string[] }] = [
+  "error",
+  { primitives: ["src/components", "@{{name}}/ui/components/"] },
+];
+
+const uiPackagePrimitives: Override = {
+  files: ["packages/ui/**/*.tsx"],
+  rules: {
+    "outtrue/classname-passthrough": withOwnFolder,
+    "outtrue/closed-variants": withOwnFolder,
+    "outtrue/complete-composition": withOwnFolder,
+    "outtrue/layout-only-classname": withOwnFolder,
+    "outtrue/no-boolean-variants": withOwnFolder,
+    "outtrue/no-duplicate-primitives": withOwnFolder,
+    "outtrue/no-reach-in-selectors": withOwnFolder,
+    "outtrue/no-rebuilt-primitives": withOwnFolder,
+    "outtrue/primitive-naming": withOwnFolder,
+    "outtrue/wrapped-libraries": withOwnFolder,
+  },
+};
+
 const shadcnComponentsAsWritten: Override = {
   files: ["packages/ui/src/components/**"],
   rules: {
@@ -61,7 +84,7 @@ export const styling = {
   settings: {
     "better-tailwindcss": { cwd: "apps/web", entryPoint: "src/index.css" },
     outtrue: {
-      primitives: ["src/components", "@{{name}}/ui/components/"],
+      primitives: ["@{{name}}/ui/components/"],
       alias: { "@/": "src/", "@{{name}}/ui/": "../../packages/ui/src/" },
     },
   },
@@ -98,6 +121,7 @@ export const styling = {
         ],
       },
     },
+    uiPackagePrimitives,
     shadcnComponentsAsWritten,
     betterTStackTemplateAsWritten,
     betterTStackClassesAsWritten,

@@ -139,6 +139,7 @@ interface Proof {
   readonly cssHas: readonly RegExp[];
   readonly cssLacks: readonly RegExp[];
   readonly component: string;
+  readonly badFile: string;
   readonly badComponent: string;
   readonly lintRules: readonly string[];
 }
@@ -153,6 +154,8 @@ const PROOF = {
       "}",
       "",
     ].join("\n"),
+    // The app's own components folder, which outtrue must not take for primitives.
+    badFile: "components/planted.tsx",
     badComponent: [
       "export function Planted() {",
       "  return (",
@@ -185,6 +188,7 @@ const PROOF = {
       "}",
       "",
     ].join("\n"),
+    badFile: "planted.tsx",
     badComponent: [
       'import * as stylex from "@stylexjs/stylex";',
       "",
@@ -680,7 +684,7 @@ for (const [id, styling, monorepo, toolchain] of STACK_IDS.flatMap((stackId) =>
       });
 
       it("fails lint from the root on a planted styling mistake and passes once it's gone", (t: TestContext) => {
-        const planted = path.join(dir, SRC, "planted.tsx");
+        const planted = path.join(dir, SRC, proof.badFile);
 
         writeFileSync(planted, proof.badComponent);
 
