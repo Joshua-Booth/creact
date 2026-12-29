@@ -8,7 +8,7 @@ import {
   MoreHorizontalIcon,
 } from "lucide-react";
 
-import { Button } from "@/shared/ui/button";
+import { type Button, buttonVariants } from "@/shared/ui/button";
 
 /** Page navigation control with previous/next buttons and numbered page links. */
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -58,22 +58,18 @@ function PaginationLink({
   ...props
 }: PaginationLinkProps) {
   return (
-    <Button
-      variant={isActive ? "outline" : "ghost"}
-      size={size}
-      className={cn(className)}
-      nativeButton={false}
-      render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        >
-          {children}
-        </a>
-      }
-    />
+    <a
+      aria-current={isActive ? "page" : undefined}
+      data-slot="pagination-link"
+      data-active={isActive}
+      className={cn(
+        buttonVariants({ variant: isActive ? "outline" : "ghost", size }),
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </a>
   );
 }
 

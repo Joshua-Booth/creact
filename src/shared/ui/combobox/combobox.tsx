@@ -27,9 +27,12 @@ function ComboboxTrigger({
   children,
   ...props
 }: ComboboxPrimitive.Trigger.Props) {
+  const { t } = useTranslation("components");
+
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
+      aria-label={t("combobox.toggle")}
       className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
       {...props}
     >
@@ -261,6 +264,8 @@ function ComboboxChip({
   /** Whether to show the X remove button on the chip. */
   showRemove?: boolean;
 }) {
+  const { t } = useTranslation("components");
+
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
@@ -276,6 +281,7 @@ function ComboboxChip({
           render={<Button variant="ghost" size="icon-xs" />}
           className="-ml-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
+          aria-label={t("combobox.removeChip")}
         >
           <XIcon className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>

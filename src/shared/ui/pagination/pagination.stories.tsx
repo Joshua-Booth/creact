@@ -189,18 +189,18 @@ Default.test(
   "should render pagination with active page and navigation",
   async ({ canvas, step }) => {
     await step("verify active page has aria-current", async () => {
-      const activeLink = canvas.getByRole("button", { current: "page" });
+      const activeLink = canvas.getByRole("link", { current: "page" });
 
       await expect(activeLink).toHaveTextContent("2");
     });
 
     await step("verify previous and next links are present", async () => {
       await expect(
-        canvas.getByRole("button", { name: /go to previous page/i })
+        canvas.getByRole("link", { name: /go to previous page/i })
       ).toBeVisible();
 
       await expect(
-        canvas.getByRole("button", { name: /go to next page/i })
+        canvas.getByRole("link", { name: /go to next page/i })
       ).toBeVisible();
     });
   }

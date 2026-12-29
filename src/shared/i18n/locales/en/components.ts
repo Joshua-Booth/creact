@@ -174,6 +174,8 @@ export default {
   },
   combobox: {
     clear: "Clear",
+    toggle: "Show options",
+    removeChip: "Remove",
   },
   carousel: {
     previousSlide: "Previous slide",

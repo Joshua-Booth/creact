@@ -207,10 +207,7 @@ export const CheckboxStory = meta.story({
   parameters: {
     a11y: {
       config: {
-        rules: [
-          { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
-        ],
+        rules: [{ id: "form-field-multiple-labels", enabled: false }],
       },
     },
   },
@@ -274,10 +271,7 @@ export const Radio = meta.story({
   parameters: {
     a11y: {
       config: {
-        rules: [
-          { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
-        ],
+        rules: [{ id: "form-field-multiple-labels", enabled: false }],
       },
     },
   },
@@ -333,10 +327,7 @@ export const ChoiceCard = meta.story({
   parameters: {
     a11y: {
       config: {
-        rules: [
-          { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
-        ],
+        rules: [{ id: "form-field-multiple-labels", enabled: false }],
       },
     },
   },
@@ -388,10 +379,7 @@ export const FieldGroupStory = meta.story({
   parameters: {
     a11y: {
       config: {
-        rules: [
-          { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
-        ],
+        rules: [{ id: "form-field-multiple-labels", enabled: false }],
       },
     },
   },

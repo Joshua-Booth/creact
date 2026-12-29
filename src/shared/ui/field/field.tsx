@@ -143,10 +143,12 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   );
 }
 
-/** Non-interactive title element styled as a field label. */
-function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
+/** Title element styled as a field label. It names the field's control, as a label does, but renders a `div` so it can sit inside a `FieldLabel`. */
+function FieldTitle({ className, ...props }: FieldPrimitive.Label.Props) {
   return (
-    <div
+    <FieldPrimitive.Label
+      nativeLabel={false}
+      render={<div />}
       data-slot="field-label"
       className={cn(
         `flex w-fit items-center gap-2 text-sm/snug font-medium group-data-[disabled=true]/field:opacity-50`,
