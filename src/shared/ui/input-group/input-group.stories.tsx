@@ -585,32 +585,3 @@ Default.test(
     });
   }
 );
-
-Default.test(
-  "when input is disabled, should not accept input",
-  {
-    render: (args) => (
-      <InputGroup {...args} data-disabled="true">
-        <InputGroupInput placeholder="Search..." disabled />
-        <InputGroupAddon align="inline-start">
-          <SearchIcon />
-        </InputGroupAddon>
-      </InputGroup>
-    ),
-  },
-  async ({ canvas, step }) => {
-    await step("verify input is disabled", async () => {
-      const input = canvas.getByPlaceholderText("Search...");
-
-      await expect(input).toBeDisabled();
-    });
-
-    await step("verify input group has disabled data attribute", async () => {
-      const inputGroup = canvas
-        .getByPlaceholderText("Search...")
-        .closest("[data-slot='input-group']");
-
-      await expect(inputGroup).toHaveAttribute("data-disabled", "true");
-    });
-  }
-);

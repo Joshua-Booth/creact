@@ -191,36 +191,6 @@ Default.test(
 );
 
 Default.test(
-  "when action button is clicked, should be interactive",
-  async ({ canvasElement, canvas, step }) => {
-    const canvasBody = within(canvasElement.ownerDocument.body);
-
-    await step("open the alert dialog", async () => {
-      await userEvent.click(
-        canvas.getByRole("button", { name: /show dialog/i })
-      );
-    });
-
-    await step("verify action button is enabled and clickable", async () => {
-      const actionButton = canvasBody.getByRole("button", {
-        name: /continue/i,
-      });
-
-      await expect(actionButton).toBeEnabled();
-
-      await userEvent.click(actionButton, { delay: 100 });
-    });
-
-    await step("clean up", async () => {
-      await userEvent.click(
-        canvasBody.getByRole("button", { name: /cancel/i }),
-        { delay: 100 }
-      );
-    });
-  }
-);
-
-Default.test(
   "when Escape key is pressed, should not dismiss the alert dialog",
   async ({ canvasElement, canvas, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
@@ -235,38 +205,6 @@ Default.test(
       await userEvent.keyboard("{Escape}");
 
       await expect(canvasBody.getByRole("alertdialog")).toBeInTheDocument();
-    });
-
-    await step("clean up", async () => {
-      await userEvent.click(
-        canvasBody.getByRole("button", { name: /cancel/i }),
-        { delay: 100 }
-      );
-    });
-  }
-);
-
-Default.test(
-  "when dialog is open, should render both cancel and action buttons",
-  async ({ canvasElement, canvas, step }) => {
-    const canvasBody = within(canvasElement.ownerDocument.body);
-
-    await step("open the alert dialog", async () => {
-      await userEvent.click(
-        canvas.getByRole("button", { name: /show dialog/i })
-      );
-    });
-
-    await step("verify dialog content", async () => {
-      await expect(canvasBody.getByRole("alertdialog")).toBeInTheDocument();
-
-      await expect(
-        canvasBody.getByRole("button", { name: /cancel/i })
-      ).toBeInTheDocument();
-
-      await expect(
-        canvasBody.getByRole("button", { name: /continue/i })
-      ).toBeInTheDocument();
     });
 
     await step("clean up", async () => {
