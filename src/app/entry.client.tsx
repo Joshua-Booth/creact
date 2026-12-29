@@ -31,7 +31,7 @@ Sentry.init({
 // Replay is the largest part of the SDK, so it loads in its own chunk, and
 // only when Sentry has a DSN to send recordings to.
 if (env.VITE_SENTRY_DSN) {
-  void import("@sentry/react").then(({ replayIntegration }) =>
+  void import("./lib/sentry-replay").then(({ replayIntegration }) =>
     Sentry.addIntegration(replayIntegration())
   );
 }
