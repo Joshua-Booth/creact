@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { createContext, use, useMemo } from "react";
 
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
@@ -12,6 +12,9 @@ import { cn } from "cn";
 import { Separator } from "@/shared/ui/separator";
 
 import { Label } from "../label";
+
+/** True inside a `Field` or `FieldProvider`, where Base UI's field parts can render. */
+const InFieldContext = createContext(false);
 
 /** Fieldset container for grouping related form fields with accessible semantics. */
 function FieldSet({ className, ...props }: FieldsetPrimitive.Root.Props) {
@@ -101,6 +104,7 @@ const fieldVariants = cva(
 function Field({
   className,
   orientation = "vertical",
+  children,
   ...props
 }: FieldPrimitive.Root.Props & VariantProps<typeof fieldVariants>) {
   return (
@@ -109,7 +113,9 @@ function Field({
       data-orientation={orientation}
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
-    />
+    >
+      <InFieldContext value>{children}</InFieldContext>
+    </FieldPrimitive.Root>
   );
 }
 
@@ -143,30 +149,36 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   );
 }
 
-/** Title element styled as a field label. It names the field's control, as a label does, but renders a `div` so it can sit inside a `FieldLabel`. */
-function FieldTitle({
-  className,
-  onClick,
-  ...props
-}: FieldPrimitive.Label.Props) {
+/** Title element styled as a field label. Inside a `Field` it names the field's control, as a label does, but renders a `div` so it can sit inside a `FieldLabel`. Outside a `Field` it is a plain heading. */
+function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
+  const inField = use(InFieldContext);
+
+  const classes = cn(
+    `flex w-fit items-center gap-2 text-sm/snug font-medium group-data-[disabled=true]/field:opacity-50`,
+    className
+  );
+
+  if (!inField) {
+    return <div data-slot="field-label" className={classes} {...props} />;
+  }
+
+  const { onClick, ...rest } = props;
+
   return (
     <FieldPrimitive.Label
       nativeLabel={false}
-      render={<div />}
+      render={<div {...rest} />}
       data-slot="field-label"
+      className={classes}
       onClick={(event) => {
-        onClick?.(event);
+        // The label renders a div, so the event comes from a div.
+        onClick?.(event as unknown as React.MouseEvent<HTMLDivElement>);
 
         // Inside a FieldLabel card, the native label already toggles the
         // control. Base UI's handler would cancel the second click of a
         // double-click and swallow that toggle.
         if (event.currentTarget.closest("label")) event.preventBaseUIHandler();
       }}
-      className={cn(
-        `flex w-fit items-center gap-2 text-sm/snug font-medium group-data-[disabled=true]/field:opacity-50`,
-        className
-      )}
-      {...props}
     />
   );
 }
@@ -291,9 +303,15 @@ const FieldValidity = FieldPrimitive.Validity;
 
 /* istanbul ignore start @preserve -- Thin Base UI wrappers, tested transitively */
 /** Headless field root that provides validation context without visual styling. */
-function FieldProvider({ className, ...props }: FieldPrimitive.Root.Props) {
+function FieldProvider({
+  className,
+  children,
+  ...props
+}: FieldPrimitive.Root.Props) {
   return (
-    <FieldPrimitive.Root className={cn("contents", className)} {...props} />
+    <FieldPrimitive.Root className={cn("contents", className)} {...props}>
+      <InFieldContext value>{children}</InFieldContext>
+    </FieldPrimitive.Root>
   );
 }
 

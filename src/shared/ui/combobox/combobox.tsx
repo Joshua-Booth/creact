@@ -32,6 +32,8 @@ function ComboboxTrigger({
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
+      // A combobox role takes no name from its content, so give it a default.
+      // Field.Label and Combobox.Label still win through aria-labelledby.
       aria-label={t("combobox.toggle")}
       className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
       {...props}

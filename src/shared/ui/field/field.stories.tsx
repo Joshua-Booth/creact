@@ -563,3 +563,17 @@ Default.test(
     });
   }
 );
+
+Default.test(
+  "when FieldTitle is used outside a Field, should render as a plain title",
+  {
+    render: () => (
+      <FieldGroup className="w-80">
+        <FieldTitle>Notifications</FieldTitle>
+      </FieldGroup>
+    ),
+  },
+  async ({ canvas }) => {
+    await expect(canvas.getByText("Notifications")).toBeVisible();
+  }
+);
