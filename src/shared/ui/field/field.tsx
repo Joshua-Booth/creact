@@ -144,12 +144,24 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
 }
 
 /** Title element styled as a field label. It names the field's control, as a label does, but renders a `div` so it can sit inside a `FieldLabel`. */
-function FieldTitle({ className, ...props }: FieldPrimitive.Label.Props) {
+function FieldTitle({
+  className,
+  onClick,
+  ...props
+}: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
       nativeLabel={false}
       render={<div />}
       data-slot="field-label"
+      onClick={(event) => {
+        onClick?.(event);
+
+        // Inside a FieldLabel card, the native label already toggles the
+        // control. Base UI's handler would cancel the second click of a
+        // double-click and swallow that toggle.
+        if (event.currentTarget.closest("label")) event.preventBaseUIHandler();
+      }}
       className={cn(
         `flex w-fit items-center gap-2 text-sm/snug font-medium group-data-[disabled=true]/field:opacity-50`,
         className

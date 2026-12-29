@@ -272,3 +272,16 @@ Form.test(
     });
   }
 );
+
+ChoiceCard.test(
+  "when double-clicking a card title, should toggle the switch twice",
+  async ({ canvas }) => {
+    const switchBtn = await canvas.findByRole("switch", {
+      name: "Share across devices",
+    });
+
+    await userEvent.dblClick(canvas.getByText("Share across devices"));
+
+    await expect(switchBtn).not.toBeChecked();
+  }
+);
