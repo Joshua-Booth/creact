@@ -16,7 +16,6 @@ export default defineMain({
     },
     "@storybook/addon-a11y",
     "@vueless/storybook-dark-mode",
-    "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-mcp",
     "storybook-addon-remix-react-router",

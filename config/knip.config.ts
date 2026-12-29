@@ -28,7 +28,6 @@ const config: KnipConfig = {
   ignoreDependencies: [
     // CSS-only dependencies (imported in CSS, not JS)
     "tw-animate-css",
-    "autoprefixer",
     "@fontsource-variable/inter",
     // Tools without knip plugins
     "@feature-sliced/steiger-plugin",
@@ -44,8 +43,6 @@ const config: KnipConfig = {
     "shadcn",
     // Used via --custom-formatter flag in CI
     "@csstools/stylelint-formatter-github",
-    // Utility library (kept for future use)
-    "es-toolkit",
     // CLI tool for spell checking (run via mise tasks)
     "cspell",
     "oxfmt",
