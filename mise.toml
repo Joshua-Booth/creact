@@ -5,6 +5,8 @@ node = "26.13.1"
 pnpm = "12.24.0"
 
 [env]
+# Runtime default for dev, preview and E2E servers. The build tasks override it,
+# so Vite bundles production React.
 NODE_ENV = "development"
 _.path = ["./node_modules/.bin"]
 
@@ -33,14 +35,25 @@ stryker_config = "./config/stryker.config.json"
 [tasks.build]
 description = "Build the application"
 alias = "b"
+env = { NODE_ENV = "production" }
 run = "react-router build"
-sources = ["src/**/*", "package.json", "vite.config.ts", "tsconfig.json"]
+sources = [
+    "src/**/*",
+    "public/**/*",
+    "package.json",
+    "pnpm-lock.yaml",
+    "vite.config.ts",
+    "config/vite.config.ts",
+    "config/vite-aliases.ts",
+    "react-router.config.ts",
+    "tsconfig.json",
+]
 outputs = ["dist/**/*"]
 
 [tasks."build:e2e"]
 description = "Build for e2e testing (standard Node server)"
 alias = "be"
-env = { E2E = "true" }
+env = { E2E = "true", NODE_ENV = "production" }
 run = "react-router build"
 
 [tasks."build:analyze"]
@@ -57,7 +70,6 @@ run = "rm -rf dist dist-e2e .vite coverage playwright-report test-results"
 [tasks.coverage]
 description = "Run unit and Storybook tests with coverage"
 alias = "tc"
-depends = ["build"]
 run = "vitest run --coverage.enabled"
 
 [tasks."coverage:e2e"]
@@ -220,13 +232,11 @@ run = "stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --config {{vars.st
 [tasks.test]
 description = "Run unit and Storybook tests"
 alias = "t"
-depends = ["build"]
 run = "vitest"
 
 [tasks."test:unit"]
 description = "Run unit tests only"
 alias = "tu"
-depends = ["build"]
 run = "vitest --project unit"
 
 [tasks."test:e2e"]
@@ -244,13 +254,11 @@ run = "playwright test --ui --config {{vars.playwright_config}}"
 [tasks."test:ui"]
 description = "Open Vitest UI"
 alias = "tui"
-depends = ["build"]
 run = "vitest --ui"
 
 [tasks."test:storybook"]
 description = "Run Storybook component tests"
 alias = "tsb"
-depends = ["build"]
 run = "vitest --config {{vars.storybook_config}}/vitest.config.ts"
 
 [tasks."test:cli"]
@@ -266,7 +274,7 @@ run = "node --test test/scaffold.test.ts"
 [tasks."test:all"]
 description = "Run all tests (unit, storybook, e2e)"
 alias = "ta"
-depends = ["build", "build:e2e"]
+depends = ["build:e2e"]
 run = ["vitest run", "playwright test --config {{vars.playwright_config}}"]
 
 [tasks.mutation]
