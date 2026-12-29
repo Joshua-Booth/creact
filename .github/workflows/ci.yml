@@ -12,6 +12,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   HUSKY: 0
 
@@ -49,9 +52,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+        with:
+          playwright: true
 
       - name: Run unit and Storybook tests with coverage
         run: mise run coverage -- --reporter=github-actions
@@ -70,9 +72,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+        with:
+          playwright: true
 
       - name: Run E2E tests with coverage
         run: mise run coverage:e2e
@@ -94,15 +95,6 @@ jobs:
           path: coverage/e2e/
           retention-days: 7
           if-no-files-found: ignore
-
-  security-audit:
-    name: Security Audit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-      - name: Run security audit
-        run: mise run audit
 
   dead-code:
     name: Dead Code Detection
@@ -150,6 +142,9 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Check for circular dependencies
         run: mise run depcruise
+      - name: Run security audit
+        if: ${{ !cancelled() }}
+        run: mise run audit
 
   build:
     name: Build
@@ -159,35 +154,6 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build application
         run: mise run build
-
-  # TODO: Report-only: the mutation score is unreliable on Vitest 4.1 (upstream
-  # bug stryker-mutator/stryker-js#5928) — informational only, never gated.
-  mutation:
-    name: Mutation Testing
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-
-      # Restore Stryker's incremental file so PRs only re-test changed mutants.
-      - name: Restore mutation cache
-        uses: actions/cache@v6
-        with:
-          path: coverage/stryker/incremental.json
-          key: stryker-incremental-${{ github.sha }}
-          restore-keys: |
-            stryker-incremental-
-
-      - name: Run mutation tests (report-only)
-        run: mise run mutation
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: mutation-report
-          path: coverage/stryker/
-          retention-days: 7
-          if-no-files-found: ignore
 
   coverage-merge:
     name: Merge Coverage Reports
@@ -219,29 +185,3 @@ jobs:
           path: coverage/merged/
           retention-days: 7
           if-no-files-found: ignore
-
-# Uncomment when Chromatic is set up:
-# 1. Create project at chromatic.com
-# 2. Add CHROMATIC_PROJECT_TOKEN secret to GitHub
-#
-#  chromatic:
-#    name: Chromatic Visual Tests
-#    runs-on: ubuntu-latest
-#    steps:
-#      - uses: actions/checkout@v7
-#        with:
-#          fetch-depth: 0
-#
-#      - uses: ./.github/actions/setup
-#
-#      - name: Build Storybook
-#        run: mise run storybook:build
-#
-#      - name: Run Chromatic
-#        uses: chromaui/action@latest
-#        with:
-#          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-#          storybookBuildDir: storybook-static
-#          exitZeroOnChanges: true
-#          onlyChanged: true
-#          autoAcceptChanges: master
