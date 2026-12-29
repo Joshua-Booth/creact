@@ -42,13 +42,19 @@ export const COVERAGE_EXCLUDE = [
  * @returns True for a file under src that no pattern excludes
  */
 export function isCoverageSource(sourcePath: string) {
-  const relative = path.isAbsolute(sourcePath)
-    ? path.relative(rootDir, sourcePath)
-    : sourcePath.replace(/^.*?(?=src\/)/, "");
+  if (sourcePath.includes("node_modules")) return false;
+
+  // Drop query suffixes, such as the `route-chunk=main` React Router adds to
+  // route modules in E2E source maps, so the patterns see the file name.
+  const cut = sourcePath.search(/\?|route-chunk=/);
+  const file = cut === -1 ? sourcePath : sourcePath.slice(0, cut);
+
+  const relative = path.isAbsolute(file)
+    ? path.relative(rootDir, file)
+    : file.replace(/^.*?(?=src\/)/, "");
 
   return (
     relative.startsWith("src/") &&
-    !relative.includes("node_modules") &&
     !COVERAGE_EXCLUDE.some((pattern) => path.matchesGlob(relative, pattern))
   );
 }

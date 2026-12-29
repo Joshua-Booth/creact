@@ -59,8 +59,8 @@ run = "react-router build"
 [tasks."build:analyze"]
 description = "Analyze bundle size"
 alias = "ba"
-depends = ["build"]
-run = "vite-bundle-analyzer"
+env = { NODE_ENV = "production" }
+run = "analyze"
 
 [tasks.clean]
 description = "Remove build artifacts and cache"
