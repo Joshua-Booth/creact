@@ -20,7 +20,17 @@ runs:
       shell: bash
       run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-    - uses: actions/cache@v6
+    - if: ${{ inputs.install == 'true' }}
+      uses: actions/cache@v6
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+
+    # Without the repo install the store won't match the lockfile, so restore
+    # it but never save it under the lockfile's key.
+    - if: ${{ inputs.install != 'true' }}
+      uses: actions/cache/restore@v6
       with:
         path: ${{ env.STORE_PATH }}
         key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}

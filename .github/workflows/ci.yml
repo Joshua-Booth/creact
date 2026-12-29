@@ -142,8 +142,11 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Check for circular dependencies
         run: mise run depcruise
+      # Reports without blocking, as the old Security Audit job wasn't a
+      # required check. A new advisory often has no fix yet.
       - name: Run security audit
         if: ${{ !cancelled() }}
+        continue-on-error: true
         run: mise run audit
 
   build:
