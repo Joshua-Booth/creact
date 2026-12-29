@@ -2,34 +2,13 @@ import path from "node:path";
 
 import { defineConfig, devices } from "@playwright/test";
 
+import { isCoverageSource } from "./coverage-exclude";
+
 const rootDir = path.resolve(import.meta.dirname, "..");
 
 // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions -- fallback to default port when env var is unset
 const port = Number(process.env.VITE_PORT) || 8080;
 const collectCoverage = process.env.COVERAGE === "true";
-
-// eslint-disable-next-line security/detect-non-literal-regexp -- Pattern list is static, not user-supplied
-const EXCLUDED = new RegExp(
-  [
-    "\\.stories\\.",
-    "\\.test\\.",
-    "\\.d\\.ts$",
-    "src/app/entry\\.server\\.tsx$",
-    "src/app/sessions\\.server\\.ts$",
-    "src/app/entry\\.client\\.tsx$",
-    "src/app/providers/",
-    "src/app/middleware/",
-    "src/app/routes/",
-    "src/shared/i18n/locales/",
-    "src/shared/lib/analytics/",
-    "src/shared/lib/feature-flags/",
-    "src/shared/ui/direction/",
-    "/index\\.ts$",
-    "/types\\.ts$",
-    "src/app/routes\\.ts$",
-    "src/shared/assets/",
-  ].join("|")
-);
 
 const coverageReporter = collectCoverage
   ? [
@@ -41,10 +20,7 @@ const coverageReporter = collectCoverage
           coverage: {
             entryFilter: (entry: { url: string }) =>
               entry.url.includes("/assets/"),
-            sourceFilter: (sourcePath: string) =>
-              sourcePath.includes("/src/") &&
-              !sourcePath.includes("node_modules") &&
-              !EXCLUDED.test(sourcePath),
+            sourceFilter: isCoverageSource,
             unpackSourceMap: true,
             excludeDistFile: false,
             reports: [

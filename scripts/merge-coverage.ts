@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { CoverageReport } from "monocart-coverage-reports";
 
+import { isCoverageSource } from "../config/coverage-exclude.ts";
+
 const rootDir = path.resolve(import.meta.dirname, "..");
 
 interface IstanbulLocation {
@@ -374,65 +376,16 @@ function stripIstanbulIgnoredEntries(combined: Record<string, IstanbulEntry>) {
   }
 }
 
-/** Patterns excluded from coverage metrics (aligned with vitest.config.ts) */
-// eslint-disable-next-line security/detect-non-literal-regexp -- Pattern list is static, not user-supplied
-const EXCLUDED = new RegExp(
-  [
-    "\\.stories\\.",
-    "\\.test\\.",
-    "\\.d\\.ts$",
-    "src/app/entry\\.server\\.tsx$",
-    "src/app/sessions\\.server\\.ts$",
-    "src/app/entry\\.client\\.tsx$",
-    "src/app/providers/",
-    "src/app/middleware/",
-    "src/app/routes/",
-    "src/shared/i18n/locales/",
-    "src/shared/lib/analytics/",
-    "src/shared/lib/feature-flags/",
-    "src/shared/ui/direction/",
-    "/index\\.ts$",
-    "/types\\.ts$",
-    "src/app/routes\\.ts$",
-    "src/shared/assets/",
-  ].join("|")
-);
-
-function isSourceFile(filePath: string) {
-  return (
-    filePath.includes("src/") &&
-    !filePath.includes("node_modules") &&
-    !EXCLUDED.test(filePath)
-  );
-}
-
 const coverageFilterOptions = {
-  sourceFilter: (sourcePath: string) => isSourceFile(sourcePath),
+  sourceFilter: isCoverageSource,
   entryFilter: (entry: { url: string }) => entry.url.includes("/assets/"),
 };
 
 function collectIstanbulFiles() {
-  const files: string[] = [];
-
-  // Unit tests (vitest --project unit)
-  const unitFile = path.join(rootDir, "coverage/unit/coverage-final.json");
-
-  if (existsSync(unitFile)) files.push(unitFile);
-
-  // Vitest workspace (local: vitest run --coverage runs both projects)
+  // `mise run coverage` writes the unit and Storybook projects to one report.
   const vitestFile = path.join(rootDir, "coverage/vitest/coverage-final.json");
 
-  if (existsSync(vitestFile)) files.push(vitestFile);
-
-  // Storybook component tests (vitest --project storybook)
-  const storybookFile = path.join(
-    rootDir,
-    "coverage/storybook/coverage-final.json"
-  );
-
-  if (existsSync(storybookFile)) files.push(storybookFile);
-
-  return files;
+  return existsSync(vitestFile) ? [vitestFile] : [];
 }
 
 async function convertE2eToIstanbul(e2eRawDir: string) {
@@ -494,12 +447,6 @@ async function main() {
     const e2eIstanbulFile = await convertE2eToIstanbul(e2eRawDir);
 
     if (existsSync(e2eIstanbulFile)) allIstanbulFiles.push(e2eIstanbulFile);
-  }
-
-  if (allIstanbulFiles.length === 0) {
-    console.log("No coverage data to merge.");
-
-    process.exit(0);
   }
 
   const combined = loadAndMergeIstanbulFiles(allIstanbulFiles);
