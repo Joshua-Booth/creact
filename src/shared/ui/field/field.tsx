@@ -162,10 +162,11 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     return <div data-slot="field-label" className={classes} {...props} />;
   }
 
-  const { onClick, ...rest } = props;
+  const { onClick, id, ...rest } = props;
 
   return (
     <FieldPrimitive.Label
+      id={id}
       nativeLabel={false}
       render={<div {...rest} />}
       data-slot="field-label"

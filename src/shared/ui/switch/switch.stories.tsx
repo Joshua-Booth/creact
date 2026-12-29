@@ -235,6 +235,23 @@ Description.test(
   }
 );
 
+Description.test(
+  "when the field title has its own id, should still name the switch",
+  {
+    render: (args) => (
+      <Field orientation="horizontal">
+        <FieldTitle id="custom-title">Custom title</FieldTitle>
+        <Switch {...args} />
+      </Field>
+    ),
+  },
+  async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("switch", { name: "Custom title" })
+    ).toBeVisible();
+  }
+);
+
 Disabled.test(
   "when clicking a disabled switch, should not toggle",
   async ({ canvas }) => {
