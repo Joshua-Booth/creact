@@ -33,11 +33,11 @@ overrides:
   # smol-toml: forces transitive knip onto patched >=1.9.0.
   smol-toml: ">=1.9.1"
   # minimatch: forces every transitive copy (Stryker, eslint and its plugins,
-  # ts-morph, glob) onto patched >=11.0.10 (GHSA-3924-r96c-gp9w), which also
+  # ts-morph, glob) onto patched >=11.0.25 (GHSA-p9q2-3w37-w9wr), which also
   # covers GHSA-g3hv-75wg-m249 that first moved Stryker onto 11. Every copy in
   # the tree is 11.x. glob 13 calls APIs minimatch 11 removed, so Storybook's
   # docgen plugin moves to glob 14, which uses minimatch 11.
-  minimatch: ">=11.0.10"
+  minimatch: ">=11.0.25"
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.9"
   # ws: forces transitive 8.x copies onto patched >=8.23.4 (GHSA-8862-65x6-997w,
   # GHSA-25qv-j4h4-x525, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr).
