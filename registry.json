@@ -1014,7 +1014,7 @@
         "@sentry/react@^11.18.0",
         "lucide-react@^1.80.0",
         "react-i18next@^18.0.3",
-        "react-router@^8.5.3"
+        "react-router@^8.5.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
