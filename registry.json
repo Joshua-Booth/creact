@@ -1384,7 +1384,7 @@
         "eslint-plugin-storybook@^10.6.11",
         "eslint-plugin-zod@^5.6.3",
         "outtrue@^0.2.2",
-        "oxfmt@^0.80.0",
+        "oxfmt@^0.85.0",
         "oxlint@^1.100.0",
         "oxlint-tsgolint@^7.1.2000"
       ],
