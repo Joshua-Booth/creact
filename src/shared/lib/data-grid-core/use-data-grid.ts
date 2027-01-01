@@ -2518,8 +2518,13 @@ export function useDataGrid<TData extends RowData>({
     estimateSize: () => rowHeightValue,
     overscan,
     measureElement: isFirefox
-      ? undefined
-      : (element) => element?.getBoundingClientRect().height,
+      ? () => rowHeightValue
+      : (element) => {
+          const { height } = element.getBoundingClientRect();
+
+          // A grid in a closed tab or dialog measures 0, so keep its row height.
+          return height > 0 ? height : rowHeightValue;
+        },
   });
 
   /* istanbul ignore end @preserve */
