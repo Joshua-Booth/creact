@@ -469,9 +469,9 @@
       "title": "Commit Conventions",
       "description": "creact commitlint config: FSD-aware scopes, imperative mood, and atomic-commit rules.",
       "devDependencies": [
-        "@commitlint/cli@^21.2.4",
-        "@commitlint/config-conventional@^21.2.4",
-        "@commitlint/types@^21.2.3",
+        "@commitlint/cli@^21.3.0",
+        "@commitlint/config-conventional@^21.3.0",
+        "@commitlint/types@^21.3.0",
         "commitlint-plugin-function-rules@^5.0.1",
         "commitlint-plugin-selective-scope@^1.0.3"
       ],
