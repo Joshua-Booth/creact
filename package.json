@@ -122,7 +122,7 @@
     "msw": "^3.0.8",
     "msw-storybook-addon": "^3.0.3",
     "outtrue": "^0.2.2",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
     "playwright": "^1.65.1",
