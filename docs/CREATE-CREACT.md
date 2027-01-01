@@ -68,7 +68,7 @@ Note: a fresh project has one test file, `tokens.test.ts`, described under Styli
 
 ## What it does
 
-1. Runs `create-better-t-stack@3.49.2` into a staging directory next to the target, with every option passed as a flag. Better-T-Stack keeps a history of every project it makes under `HOME` (`XDG_DATA_HOME` on Linux), so both point at an empty directory and the history goes when the staging directory does.
+1. Runs `create-better-t-stack@3.49.9` into a staging directory next to the target, with every option passed as a flag. Better-T-Stack keeps a history of every project it makes under `HOME` (`XDG_DATA_HOME` on Linux), so both point at an empty directory and the history goes when the staging directory does.
 2. Checks that Better-T-Stack wrote the stack's own config, such as `apps/web/next.config.ts`, and the five JSON files the layer patches: the root `package.json` and `tsconfig.json`, `packages/config/tsconfig.base.json`, and `apps/web/package.json` and `apps/web/tsconfig.json`. If one is missing, its output changed shape, and the command exits 1.
 3. Removes the Better-T-Stack files and packages the layer replaces, then copies the layer in and patches the five JSON files.
 4. Writes `.creact/state.json` with the project name, the choices and a hash of every file it copied, then moves the staging directory into place.
@@ -158,7 +158,7 @@ After the two fix passes, Better-T-Stack's code still breaks some of creact's ru
 - `betterTStackTemplateAsWritten`, over `apps/web/src/root.tsx` and `apps/web/src/routes/_index.tsx`, turns off `no-empty-pattern`, for `meta({}: Route.MetaArgs)`, and `typescript/strict-boolean-expressions`, for two conditions in the error boundary. Only React Router has these files.
 - `betterTStackClassesAsWritten`, over `apps/web/src/components/mode-toggle.tsx` and `apps/web/src/app/layout.tsx`, turns off `outtrue/no-raw-values`, for the icons' `size-[1.2rem]`, and `outtrue/no-template-classname`, for Next's font variables on `<body>`.
 
-That list is measured on fresh 3.46.1 output with the overrides off, after the two fix passes. The first pass exits 1 on both stacks, on overlapping `perfectionist/sort-named-exports` fixes in `packages/ui`, and the second exits 0. The scaffold matrix still passes with the same list on 3.49.2, which shows it is enough there, not that every entry is still needed.
+That list is measured on fresh 3.46.1 output with the overrides off, after the two fix passes. The first pass exits 1 on both stacks, on overlapping `perfectionist/sort-named-exports` fixes in `packages/ui`, and the second exits 0. The scaffold matrix still passes with the same list on 3.49.9, which shows it is enough there, not that every entry is still needed.
 
 Every other rule still runs on that code, `no-conflicting-classes` included. An ignore pattern would also hide the components you add with `shadcn add`. The base config turns off `check-file/filename-naming-convention` under `apps/*/src/routes/**` on both paths, as file-system routers dictate names such as `_index.tsx`.
 
@@ -201,7 +201,7 @@ Note: Better-T-Stack's README still says Bun's env loading is turned off in `bun
 
 ## The Better-T-Stack pin
 
-`BTS` in `src/stacks.ts` pins `create-better-t-stack@3.49.2`. The StyleX path replaces Better-T-Stack's files by name and the overrides list its lint findings, so a new release can change what the layer has to do.
+`BTS` in `src/stacks.ts` pins `create-better-t-stack@3.49.9`. The StyleX path replaces Better-T-Stack's files by name and the overrides list its lint findings, so a new release can change what the layer has to do.
 
 The pin alone doesn't hold the output still. Better-T-Stack takes its templates from `@better-t-stack/template-generator` on a caret range, so a new template release would reach people within a day, untested. create-creact runs Better-T-Stack with pnpm's `resolution-mode=time-based`, which holds each of its dependencies to the newest version out when the pinned release was published. pnpm's dlx cache doesn't know about that setting and would reuse an install made without it, so the run also sets `dlx-cache-max-age=0` and resolves afresh. With both settings, the output changes only when the pin does, so the scaffold matrix tests what people get. A security fix in one of Better-T-Stack's dependencies waits for the next bump too. Package versions inside the project still float on Better-T-Stack's caret ranges.
 
