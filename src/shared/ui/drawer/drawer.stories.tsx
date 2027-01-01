@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import preview from "@/storybook/preview";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "../button";
 import {
@@ -33,19 +33,19 @@ const meta = preview.meta({
   component: Drawer,
   args: {
     onOpenChange: fn(),
-    onClose: fn(),
-    onAnimationEnd: fn(),
+    onOpenChangeComplete: fn(),
   },
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open</Button>
-      </DrawerTrigger>
+      <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Are you sure absolutely sure?</DrawerTitle>
           <DrawerDescription>This action cannot be undone.</DrawerDescription>
         </DrawerHeader>
+        <div className="flex-1 p-4">
+          <div className="bg-muted h-32 rounded-xl" />
+        </div>
         <DrawerFooter>
           <DrawerClose className="bg-primary text-primary-foreground rounded-sm px-4 py-2">
             Submit
@@ -76,10 +76,8 @@ export const Default = meta.story({});
  */
 export const Scrollable = meta.story({
   render: (args) => (
-    <Drawer {...args} direction="right">
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open</Button>
-      </DrawerTrigger>
+    <Drawer {...args} swipeDirection="right">
+      <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Scrollable Content</DrawerTitle>
@@ -99,9 +97,7 @@ export const Scrollable = meta.story({
           ))}
         </div>
         <DrawerFooter>
-          <DrawerClose asChild>
-            <Button variant="outline">Close</Button>
-          </DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -109,28 +105,32 @@ export const Scrollable = meta.story({
 });
 
 /**
- * Use the `direction` prop to open the drawer from any side of the screen.
+ * Use the `swipeDirection` prop to open the drawer from any side of the
+ * screen. The drawer is dismissed by swiping it back the same way.
  */
 export const Sides = meta.story({
   render: (args) => (
     <div className="flex flex-wrap gap-2">
-      {(["top", "right", "bottom", "left"] as const).map((direction) => (
-        <Drawer key={direction} {...args} direction={direction}>
-          <DrawerTrigger asChild>
-            <Button variant="outline" className="capitalize">
-              {direction}
-            </Button>
+      {(["up", "right", "down", "left"] as const).map((direction) => (
+        <Drawer key={direction} {...args} swipeDirection={direction}>
+          <DrawerTrigger
+            render={<Button variant="outline" className="capitalize" />}
+          >
+            {direction}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Drawer from {direction}</DrawerTitle>
+              <DrawerTitle>Swipe {direction} to close</DrawerTitle>
               <DrawerDescription>
-                This drawer opens from the {direction} of the screen.
+                This drawer closes when swiped {direction}.
               </DrawerDescription>
             </DrawerHeader>
+            <div className="flex-1 p-4">
+              <div className="bg-muted h-32 rounded-xl" />
+            </div>
             <DrawerFooter>
-              <DrawerClose asChild>
-                <Button variant="outline">Close</Button>
+              <DrawerClose render={<Button variant="outline" />}>
+                Close
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -204,8 +204,8 @@ export const ResponsiveDialog = meta.story({
           </Dialog>
         ) : (
           <Drawer {...args} open={open} onOpenChange={setOpen}>
-            <DrawerTrigger asChild>
-              <Button variant="outline">Edit Profile</Button>
+            <DrawerTrigger render={<Button variant="outline" />}>
+              Edit Profile
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader className="text-left">
@@ -216,8 +216,8 @@ export const ResponsiveDialog = meta.story({
               </DrawerHeader>
               {form}
               <DrawerFooter className="pt-2">
-                <DrawerClose asChild>
-                  <Button variant="outline">Cancel</Button>
+                <DrawerClose render={<Button variant="outline" />}>
+                  Cancel
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
@@ -226,6 +226,60 @@ export const ResponsiveDialog = meta.story({
       </div>
     );
   },
+});
+
+/**
+ * Set `showSwipeHandle` to show a drag handle on the edge the drawer is
+ * swiped from.
+ */
+export const SwipeHandle = meta.story({
+  name: "Swipe Handle",
+  args: { showSwipeHandle: true },
+  render: (args) => (
+    <Drawer {...args}>
+      <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Move goal</DrawerTitle>
+          <DrawerDescription>Drag the handle down to close.</DrawerDescription>
+        </DrawerHeader>
+        <div className="flex-1 p-4">
+          <div className="bg-muted h-32 rounded-xl" />
+        </div>
+        <DrawerFooter>
+          <DrawerClose render={<Button />}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
+});
+
+/**
+ * Pass `snapPoints` to let the drawer rest at a compact height and expand
+ * to full height when dragged up.
+ */
+export const SnapPoints = meta.story({
+  name: "Snap Points",
+  args: { snapPoints: ["20rem", 1], showSwipeHandle: true },
+  render: (args) => (
+    <Drawer {...args}>
+      <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Snap points</DrawerTitle>
+          <DrawerDescription>
+            Drag to snap between a compact peek and full height.
+          </DrawerDescription>
+        </DrawerHeader>
+        <div className="flex-1 p-4">
+          <div className="bg-muted h-80 w-full rounded-xl" />
+        </div>
+        <DrawerFooter>
+          <DrawerClose render={<Button />}>Close</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
 });
 
 Default.test(
@@ -244,7 +298,7 @@ Default.test(
 
       await expect(dialog).toBeInTheDocument();
 
-      await expect(dialog).toHaveAttribute("data-state", "open");
+      await expect(dialog).toHaveAttribute("data-open");
     });
 
     await step("Close the drawer", async () => {
@@ -253,11 +307,13 @@ Default.test(
         { delay: 100 }
       );
 
-      await expect(args.onClose).toHaveBeenCalled();
+      await expect(args.onOpenChange).toHaveBeenLastCalledWith(
+        false,
+        expect.anything()
+      );
 
-      await expect(await canvasBody.findByRole("dialog")).toHaveAttribute(
-        "data-state",
-        "closed"
+      await waitFor(() =>
+        expect(canvasBody.queryByRole("dialog")).not.toBeInTheDocument()
       );
     });
   }
@@ -279,7 +335,7 @@ Default.test(
 
       await expect(dialog).toBeInTheDocument();
 
-      await expect(dialog).toHaveAttribute("data-state", "open");
+      await expect(dialog).toHaveAttribute("data-open");
     });
 
     await step("Close the drawer", async () => {
@@ -288,11 +344,13 @@ Default.test(
         { delay: 100 }
       );
 
-      await expect(args.onClose).toHaveBeenCalled();
+      await expect(args.onOpenChange).toHaveBeenLastCalledWith(
+        false,
+        expect.anything()
+      );
 
-      await expect(await canvasBody.findByRole("dialog")).toHaveAttribute(
-        "data-state",
-        "closed"
+      await waitFor(() =>
+        expect(canvasBody.queryByRole("dialog")).not.toBeInTheDocument()
       );
     });
   }
@@ -312,7 +370,9 @@ Sides.test(
 
       await expect(dialog).toBeInTheDocument();
 
-      await expect(dialog).toHaveAttribute("data-state", "open");
+      await expect(dialog).toHaveAttribute("data-swipe-direction", "right");
+
+      await expect(dialog).toHaveAttribute("data-open");
     });
 
     await step("Close the drawer", async () => {
@@ -320,9 +380,8 @@ Sides.test(
         await canvasBody.findByRole("button", { name: /close/i })
       );
 
-      await expect(await canvasBody.findByRole("dialog")).toHaveAttribute(
-        "data-state",
-        "closed"
+      await waitFor(() =>
+        expect(canvasBody.queryByRole("dialog")).not.toBeInTheDocument()
       );
     });
   }
@@ -347,6 +406,25 @@ ResponsiveDialog.test(
       const dialog = await canvasBody.findByRole("dialog");
 
       await expect(dialog).toBeInTheDocument();
+    });
+  }
+);
+
+SwipeHandle.test(
+  "when opened, should show the drawer with its swipe handle",
+  async ({ canvasElement, step }) => {
+    const canvasBody = within(canvasElement.ownerDocument.body);
+
+    await step("Open the drawer", async () => {
+      await userEvent.click(
+        await canvasBody.findByRole("button", { name: /open/i })
+      );
+
+      const dialog = await canvasBody.findByRole("dialog");
+
+      await expect(
+        dialog.querySelector('[data-slot="drawer-swipe-handle"]')
+      ).toBeInTheDocument();
     });
   }
 );
