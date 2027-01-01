@@ -18,25 +18,25 @@ packageExtensions:
 overrides:
   # shell-quote: forces transitive launch-editor (via react-router-devtools) off
   # the vulnerable 1.8.3 onto patched 1.8.4 (GHSA-w7jw-789q-3m8p).
-  shell-quote: ">=1.12.0"
+  shell-quote: ">=1.12.1"
   # qs: forces transitive qs (express via @modelcontextprotocol/sdk, and
   # typed-rest-client via Stryker) onto patched >=6.16.0 (arrayLimit bypass
   # and isBuffer DoS advisories).
-  qs: ">=6.17.1"
+  qs: ">=6.17.2"
   # valibot: forces transitive eslint-plugin-better-tailwindcss off the
   # vulnerable 1.2.0 onto patched >=1.4.2.
-  valibot: ">=1.5.0"
+  valibot: ">=1.6.0"
   # dompurify: forces transitive posthog-js onto patched >=3.4.17
   # (GHSA-mrv2-3pqr-j5jr and related IN_PLACE hook advisories).
-  dompurify: ">=3.4.17"
+  dompurify: ">=3.5.2"
   # launch-editor: forces transitive @tanstack/devtools-vite (via
   # react-router-devtools) onto patched >=2.14.2.
   launch-editor: ">=2.14.2"
   # ip-address: forces transitive socks (via shadcn) onto patched >=10.7.4.
-  ip-address: ">=10.7.5"
+  ip-address: ">=10.7.8"
   # postcss-selector-parser: forces transitive stylelint deps onto patched
   # >=7.1.6.
-  postcss-selector-parser: ">=7.1.7"
+  postcss-selector-parser: ">=7.2.1"
   # smol-toml: forces transitive knip onto patched >=1.9.0.
   smol-toml: ">=1.9.1"
   # minimatch: forces every transitive copy (Stryker, eslint and its plugins,
