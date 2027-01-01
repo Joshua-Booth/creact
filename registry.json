@@ -174,7 +174,7 @@
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/needs-i18next"
@@ -320,7 +320,7 @@
         "cn@^0.5.2",
         "embla-carousel-react@^8.6.0",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -414,7 +414,7 @@
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -443,7 +443,7 @@
         "cmdk@^1.1.1",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/dialog",
@@ -522,7 +522,7 @@
         "@tanstack/react-virtual@^3.14.28",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3",
+        "react-i18next@^18.0.5",
         "sonner@^2.0.8"
       ],
       "registryDependencies": [
@@ -688,7 +688,7 @@
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
         "react-day-picker@^10.0.2",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/badge",
@@ -897,7 +897,7 @@
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -1013,8 +1013,8 @@
       "dependencies": [
         "@sentry/react@^11.18.0",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3",
-        "react-router@^8.5.3"
+        "react-i18next@^18.0.5",
+        "react-router@^8.5.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -1151,8 +1151,8 @@
       "title": "I18n",
       "description": "creact's English strings for i18next, in the common, components and validation namespaces, and initI18n() to load them. creact apps have these already.",
       "dependencies": [
-        "i18next@^27.2.10",
-        "react-i18next@^18.0.3"
+        "i18next@^27.2.17",
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/needs-i18next"
@@ -1370,23 +1370,23 @@
       "description": "creact Oxlint and Oxfmt config: type-aware TypeScript, React, a11y, sonarjs, unicorn, JSDoc, Tailwind class and design-system checks, plus import sorting.",
       "devDependencies": [
         "@eslint-community/eslint-plugin-eslint-comments@^4.8.1",
-        "@eslint-react/eslint-plugin@^5.30.7",
+        "@eslint-react/eslint-plugin@^5.30.10",
         "@interfere/landmines@^0.3.1",
         "eslint-plugin-barrel-files@^3.0.1",
-        "eslint-plugin-better-tailwindcss@^4.11.0",
+        "eslint-plugin-better-tailwindcss@^4.12.0",
         "eslint-plugin-check-file@^3.3.2",
         "eslint-plugin-depend@^1.5.0",
-        "eslint-plugin-jsdoc@^65.6.0",
+        "eslint-plugin-jsdoc@^65.10.4",
         "eslint-plugin-perfectionist@^5.14.0",
-        "eslint-plugin-react-you-might-not-need-an-effect@^1.3.3",
+        "eslint-plugin-react-you-might-not-need-an-effect@^1.4.1",
         "eslint-plugin-security@^4.2.1",
         "eslint-plugin-sonarjs@^4.2.3",
-        "eslint-plugin-storybook@^10.6.9",
-        "eslint-plugin-zod@^5.4.0",
+        "eslint-plugin-storybook@^10.6.11",
+        "eslint-plugin-zod@^5.6.3",
         "outtrue@^0.2.2",
         "oxfmt@^0.80.0",
-        "oxlint@^1.95.0",
-        "oxlint-tsgolint@^7.0.2009"
+        "oxlint@^1.100.0",
+        "oxlint-tsgolint@^7.1.2000"
       ],
       "files": [
         {
@@ -1515,7 +1515,7 @@
       "description": "Dropdown button that switches between light, dark, and system color themes.",
       "dependencies": [
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3",
+        "react-i18next@^18.0.5",
         "remix-themes@^2.0.4"
       ],
       "registryDependencies": [
@@ -1589,8 +1589,8 @@
       "title": "Needs I18next",
       "description": "Host app setup for items that use i18next and react-i18next.",
       "dependencies": [
-        "i18next@^27.2.10",
-        "react-i18next@^18.0.3"
+        "i18next@^27.2.17",
+        "react-i18next@^18.0.5"
       ],
       "docs": "creact components read their labels from i18next. creact apps already load them. Elsewhere, add Joshua-Booth/creact/i18n and call initI18n() from @/shared/i18n once before rendering. Without it, labels show their keys."
     },
@@ -1622,7 +1622,7 @@
       "dependencies": [
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -1805,7 +1805,7 @@
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -1834,7 +1834,7 @@
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2",
         "lucide-react@^1.80.0",
-        "react-i18next@^18.0.3"
+        "react-i18next@^18.0.5"
       ],
       "registryDependencies": [
         "Joshua-Booth/creact/button",
@@ -1909,7 +1909,7 @@
       "description": "Animated loading spinner icon with an accessible translated label.",
       "dependencies": [
         "cn@^0.5.2",
-        "i18next@^27.2.10",
+        "i18next@^27.2.17",
         "lucide-react@^1.80.0"
       ],
       "registryDependencies": [
@@ -1934,26 +1934,26 @@
       "title": "Storybook Setup",
       "description": "creact Storybook 10 infrastructure: preview with i18n and theme decorators, browser-mode vitest wiring, and MSW addon setup.",
       "dependencies": [
-        "react-i18next@^18.0.3",
+        "react-i18next@^18.0.5",
         "remix-themes@^2.0.4",
         "swr@^2.5.1"
       ],
       "devDependencies": [
-        "@chromatic-com/storybook@^5.6.0",
-        "@storybook/addon-a11y@^10.6.9",
+        "@chromatic-com/storybook@^5.6.2",
+        "@storybook/addon-a11y@^10.6.11",
         "@storybook/addon-designs@^12.0.0",
-        "@storybook/addon-docs@^10.6.9",
-        "@storybook/addon-mcp@^10.6.9",
-        "@storybook/addon-vitest@^10.6.9",
-        "@storybook/react-vite@^10.6.9",
+        "@storybook/addon-docs@^10.6.11",
+        "@storybook/addon-mcp@^10.6.11",
+        "@storybook/addon-vitest@^10.6.11",
+        "@storybook/react-vite@^10.6.11",
         "@tailwindcss/vite@^4.3.5",
         "@vitest/browser-playwright@5.1.2",
         "@vueless/storybook-dark-mode@^10.0.8",
         "msw@^3.0.8",
         "msw-storybook-addon@^3.0.3",
         "remark-gfm@^4.0.1",
-        "storybook@^10.6.9",
-        "storybook-addon-remix-react-router@^7.0.0",
+        "storybook@^10.6.11",
+        "storybook-addon-remix-react-router@^7.0.1",
         "vite@^8.3.8",
         "vite-plugin-svgr@^5.2.0",
         "vitest@^5.1.2"
