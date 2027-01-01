@@ -46,6 +46,12 @@ overrides:
   # docgen plugin moves to glob 14, which uses minimatch 11.
   minimatch: ">=11.0.10"
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.9"
+  # ws: forces transitive 8.x copies onto patched >=8.23.4 (GHSA-8862-65x6-997w,
+  # GHSA-25qv-j4h4-x525, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr).
+  "ws@>=8 <8.23.4": "^8.23.4"
+  # js-yaml: keeps 4.x consumers on 4.x while moving them to patched >=4.3.3
+  # (GHSA-2xrw-5p2q-h55j). The 5.x copy is already patched.
+  "js-yaml@>=4 <4.3.3": "^4.3.3"
 
 auditConfig:
   ignoreGhsas:
