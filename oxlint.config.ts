@@ -537,7 +537,7 @@ export default defineConfig({
       {
         allow: {
           "packages/create-creact/test/cli.test.ts": 46,
-          "packages/create-creact/test/scaffold.test.ts": 19,
+          "packages/create-creact/test/scaffold.test.ts": 20,
           "packages/create-creact/src/plan.test.ts": 1,
         },
       },

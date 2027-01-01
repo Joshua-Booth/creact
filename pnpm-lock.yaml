@@ -509,8 +509,8 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3(msw@3.0.8(@types/node@26.6.12)(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(vite@8.3.8(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1))
       outtrue:
-        specifier: ^0.11.0
-        version: 0.11.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^0.2.2
+        version: 0.2.2(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       oxfmt:
         specifier: ^0.85.0
         version: 0.85.0
@@ -7632,21 +7632,12 @@ packages:
     resolution: {integrity: sha512-weP+BZ8MVNnlCm8c0Qdc1WSWq4Qn7I+9CJGm7Qali6g44e/PUzbjNqJX5NJ9ljlNMosfJvg1fKEGILklK9cwnw==}
     engines: {node: '>=18'}
 
-  outtrue@0.11.0:
-    resolution: {integrity: sha512-jYJR3DatWrzeSAuW+iLu0FJxI/uvJ7rC56yOPvTCmexVgsH3OhVhW1Vpg/EEiyEH8x47esKE1HY5PCUKRTlZKw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
+  outtrue@0.2.2:
+    resolution: {integrity: sha512-xHY0hx4CMkiPptGDhNPbWwp7aRP0VGzfYk6jp0+LS4z9THxsIbXQm6ZbPS74eup/DKe7eP11t9fhQ8g1aRJ9fw==}
+    engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
-      '@typescript-eslint/parser': '>=8.40.0'
-      eslint: '>=9.30.0'
-      oxlint: '>=1.92.0 <2'
-    peerDependenciesMeta:
-      '@typescript-eslint/parser':
-        optional: true
-      eslint:
-        optional: true
-      oxlint:
-        optional: true
+      oxlint: '>=1.92.0'
 
   outvariant@1.4.3:
     resolution: {integrity: sha512-+Sl2UErvtsoajRDKCE5/dBz4DIvHXQQnAxtQTF04OJxY0+DyZXSo5P5Bb7XYWOh81syohlYL24hbDwxedPUJCA==}
@@ -16212,9 +16203,8 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  outtrue@0.11.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.100.0(oxlint-tsgolint@7.1.2000)):
-    optionalDependencies:
-      eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
+  outtrue@0.2.2(oxlint@1.100.0(oxlint-tsgolint@7.1.2000)):
+    dependencies:
       oxlint: 1.100.0(oxlint-tsgolint@7.1.2000)
 
   outvariant@1.4.3: {}

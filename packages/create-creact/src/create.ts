@@ -86,6 +86,11 @@ export const RESTORE = [
   "dlx",
   "skills",
   "experimental_install",
+  // By default the CLI fails in CI when the lock holds no commits, and links
+  // the skills into every agent it finds.
+  "--no-frozen-lockfile",
+  "--agent",
+  "universal",
 ] as const;
 
 type Target =
