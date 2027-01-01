@@ -119,7 +119,6 @@ export const Description = meta.story({
           // Base UI RadioGroup renders both hidden native radios and visible indicators
           // This causes duplicate form label association and toggle field name warnings
           { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
         ],
       },
     },
@@ -168,7 +167,6 @@ export const ChoiceCard = meta.story({
           // Base UI RadioGroup renders both hidden native radios and visible indicators
           // This causes duplicate form label association and toggle field name warnings
           { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
         ],
       },
     },

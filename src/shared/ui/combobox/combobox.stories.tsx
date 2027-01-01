@@ -78,15 +78,6 @@ const meta = preview.meta({
           "An autocomplete input with a filterable list of options. See also [Select](?path=/docs/ui-select--docs) for a non-searchable dropdown.\n\n[shadcn/ui docs](https://ui.shadcn.com/docs/components/base/combobox)",
       },
     },
-    a11y: {
-      config: {
-        rules: [
-          // ComboboxTrigger and ComboboxClear buttons are icon-only and lack accessible names
-          // This is a component implementation issue to be fixed in the component itself
-          { id: "button-name", enabled: false },
-        ],
-      },
-    },
   },
 });
 
@@ -397,7 +388,6 @@ Default.test(
       a11y: {
         config: {
           rules: [
-            { id: "button-name", enabled: false },
             // Base UI focus guards have aria-hidden with tabindex causing violations
             { id: "aria-hidden-focus", enabled: false },
             // Base UI Combobox internals cause these violations
@@ -454,7 +444,6 @@ Default.test(
       a11y: {
         config: {
           rules: [
-            { id: "button-name", enabled: false },
             // Base UI focus guards have aria-hidden with tabindex causing violations
             { id: "aria-hidden-focus", enabled: false },
             // Base UI Combobox internals cause these violations
@@ -509,7 +498,6 @@ Default.test(
       a11y: {
         config: {
           rules: [
-            { id: "button-name", enabled: false },
             // Base UI focus guards have aria-hidden with tabindex causing violations
             { id: "aria-hidden-focus", enabled: false },
           ],
@@ -561,7 +549,6 @@ Default.test(
       a11y: {
         config: {
           rules: [
-            { id: "button-name", enabled: false },
             // Base UI focus guards have aria-hidden with tabindex causing violations
             { id: "aria-hidden-focus", enabled: false },
           ],
@@ -616,7 +603,6 @@ Default.test(
       a11y: {
         config: {
           rules: [
-            { id: "button-name", enabled: false },
             // Base UI focus guards have aria-hidden with tabindex causing violations
             { id: "aria-hidden-focus", enabled: false },
             // Base UI Combobox internals cause these violations
@@ -697,5 +683,23 @@ Default.test(
         await expect(canvasBody.queryByRole("listbox")).not.toBeInTheDocument();
       });
     });
+  }
+);
+
+Default.test(
+  "should give the trigger button an accessible name",
+  async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("button", { name: "Show options" })
+    ).toBeVisible();
+  }
+);
+
+Multiple.test(
+  "should give each chip's remove button an accessible name",
+  async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("button", { name: "Remove" })
+    ).toBeVisible();
   }
 );
