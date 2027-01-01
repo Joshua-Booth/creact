@@ -3,5 +3,5 @@ command = "pnpm build"
 publish = "dist/client"
 
 [build.environment]
-NODE_VERSION = "26.13.1"
-PNPM_VERSION = "12.24.0"
+NODE_VERSION = "26.15.1"
+PNPM_VERSION = "12.31.0"
