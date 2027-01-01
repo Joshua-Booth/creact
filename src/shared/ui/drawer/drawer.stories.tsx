@@ -43,6 +43,9 @@ const meta = preview.meta({
           <DrawerTitle>Are you sure absolutely sure?</DrawerTitle>
           <DrawerDescription>This action cannot be undone.</DrawerDescription>
         </DrawerHeader>
+        <div className="flex-1 p-4">
+          <div className="bg-muted h-32 rounded-xl" />
+        </div>
         <DrawerFooter>
           <DrawerClose className="bg-primary text-primary-foreground rounded-sm px-4 py-2">
             Submit
@@ -122,6 +125,9 @@ export const Sides = meta.story({
                 This drawer closes when swiped {direction}.
               </DrawerDescription>
             </DrawerHeader>
+            <div className="flex-1 p-4">
+              <div className="bg-muted h-32 rounded-xl" />
+            </div>
             <DrawerFooter>
               <DrawerClose render={<Button variant="outline" />}>
                 Close
@@ -237,6 +243,9 @@ export const SwipeHandle = meta.story({
           <DrawerTitle>Move goal</DrawerTitle>
           <DrawerDescription>Drag the handle down to close.</DrawerDescription>
         </DrawerHeader>
+        <div className="flex-1 p-4">
+          <div className="bg-muted h-32 rounded-xl" />
+        </div>
         <DrawerFooter>
           <DrawerClose render={<Button />}>Close</DrawerClose>
         </DrawerFooter>
@@ -360,6 +369,8 @@ Sides.test(
       const dialog = await canvasBody.findByRole("dialog");
 
       await expect(dialog).toBeInTheDocument();
+
+      await expect(dialog).toHaveAttribute("data-swipe-direction", "right");
 
       await expect(dialog).toHaveAttribute("data-open");
     });
