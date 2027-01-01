@@ -22,7 +22,7 @@ const meta = preview.meta({
   decorators: [withTheme, withI18n],
   args: {
     loaderData,
-    params: {} as RootProps["params"],
+    params: {},
     matches: [] as unknown as RootProps["matches"],
   },
   parameters: {
