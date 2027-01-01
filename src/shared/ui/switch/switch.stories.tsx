@@ -45,13 +45,6 @@ export const Default = meta.story();
  * Switch with description text providing additional context.
  */
 export const Description = meta.story({
-  parameters: {
-    a11y: {
-      config: {
-        rules: [{ id: "aria-toggle-field-name", enabled: false }],
-      },
-    },
-  },
   render: (args) => (
     <Field orientation="horizontal" className="w-96">
       <FieldContent>
@@ -70,13 +63,6 @@ export const Description = meta.story({
  * The FieldLabel wraps the inner Field to make the whole card interactive.
  */
 export const ChoiceCard = meta.story({
-  parameters: {
-    a11y: {
-      config: {
-        rules: [{ id: "aria-toggle-field-name", enabled: false }],
-      },
-    },
-  },
   render: (args) => (
     <FieldGroup className="w-sm">
       <Field>
@@ -131,13 +117,6 @@ export const Disabled = meta.story({
  * Switch with validation error state using `aria-invalid`.
  */
 export const Invalid = meta.story({
-  parameters: {
-    a11y: {
-      config: {
-        rules: [{ id: "aria-toggle-field-name", enabled: false }],
-      },
-    },
-  },
   render: (args) => (
     <Field orientation="horizontal" className="w-96" data-invalid="true">
       <FieldContent>
@@ -177,13 +156,6 @@ export const Size = meta.story({
  * Switch used within a form with submit functionality.
  */
 export const Form = meta.story({
-  parameters: {
-    a11y: {
-      config: {
-        rules: [{ id: "aria-toggle-field-name", enabled: false }],
-      },
-    },
-  },
   render: (args) => (
     <form
       data-testid="test-form"
@@ -254,6 +226,32 @@ Default.test(
   }
 );
 
+Description.test(
+  "should name the switch after its field title",
+  async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("switch", { name: "Marketing emails" })
+    ).toBeVisible();
+  }
+);
+
+Description.test(
+  "when the field title has its own id, should still name the switch",
+  {
+    render: (args) => (
+      <Field orientation="horizontal">
+        <FieldTitle id="custom-title">Custom title</FieldTitle>
+        <Switch {...args} />
+      </Field>
+    ),
+  },
+  async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("switch", { name: "Custom title" })
+    ).toBeVisible();
+  }
+);
+
 Disabled.test(
   "when clicking a disabled switch, should not toggle",
   async ({ canvas }) => {
@@ -289,5 +287,18 @@ Form.test(
 
       await expect(form).toHaveAttribute("data-value", "on");
     });
+  }
+);
+
+ChoiceCard.test(
+  "when double-clicking a card title, should toggle the switch twice",
+  async ({ canvas }) => {
+    const switchBtn = await canvas.findByRole("switch", {
+      name: "Share across devices",
+    });
+
+    await userEvent.dblClick(canvas.getByText("Share across devices"));
+
+    await expect(switchBtn).not.toBeChecked();
   }
 );

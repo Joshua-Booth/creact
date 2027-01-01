@@ -109,7 +109,6 @@ export const Description = meta.story({
           // Base UI Checkbox renders both a hidden native checkbox and a visible indicator
           // This causes duplicate form label association warnings
           { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
         ],
       },
     },
@@ -135,10 +134,7 @@ export const Group = meta.story({
   parameters: {
     a11y: {
       config: {
-        rules: [
-          { id: "form-field-multiple-labels", enabled: false },
-          { id: "aria-toggle-field-name", enabled: false },
-        ],
+        rules: [{ id: "form-field-multiple-labels", enabled: false }],
       },
     },
   },
