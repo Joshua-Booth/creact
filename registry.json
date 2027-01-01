@@ -941,10 +941,10 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Touch-friendly bottom sheet overlay powered by Vaul. Supports swipe-to-dismiss and directional rendering.",
+      "description": "Panel that slides in from an edge of the screen and can be swiped away. Wraps `@base-ui/react/drawer`. Set `swipeDirection` to choose the edge and `showSwipeHandle` to show a drag handle.",
       "dependencies": [
-        "cn@^0.5.2",
-        "vaul@^1.1.2"
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
       ],
       "files": [
         {
@@ -1949,8 +1949,8 @@
         "@tailwindcss/vite@^4.3.5",
         "@vitest/browser-playwright@5.1.2",
         "@vueless/storybook-dark-mode@^10.0.8",
-        "msw@^3.0.8",
-        "msw-storybook-addon@^3.0.3",
+        "msw@^3.0.13",
+        "msw-storybook-addon@^3.0.4",
         "remark-gfm@^4.0.1",
         "storybook@^10.6.11",
         "storybook-addon-remix-react-router@^7.0.1",
