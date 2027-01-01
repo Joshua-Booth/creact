@@ -1,5 +1,5 @@
 {
-  "bts": "create-better-t-stack@3.49.2",
+  "bts": "create-better-t-stack@3.49.9",
   "package.json": {
     "name": "app",
     "private": true,
@@ -22,7 +22,7 @@
       "typescript": "catalog:",
       "varlock": "catalog:"
     },
-    "packageManager": "pnpm@12.24.0"
+    "packageManager": "pnpm@12.31.0"
   },
   "tsconfig.json": {
     "extends": "@app/config/tsconfig.base.json"
@@ -66,7 +66,7 @@
       "@varlock/nextjs-integration": "2.0.1",
       "babel-plugin-react-compiler": "^1.0.0",
       "lucide-react": "catalog:",
-      "next": "^16.4.6",
+      "next": "^16.5.3",
       "next-themes": "catalog:",
       "react": "catalog:",
       "react-dom": "catalog:",

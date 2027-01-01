@@ -301,7 +301,7 @@ describe("--no-git", () => {
 });
 
 describe("the skills restore", () => {
-  const RESTORE = `pnpm --package=${SKILLS_CLI} dlx skills experimental_install`;
+  const RESTORE = `pnpm --package=${SKILLS_CLI} dlx skills experimental_install --no-frozen-lockfile --agent universal`;
 
   it("leaves the project complete and exits 0 when the restore can't find git", (t: TestContext) => {
     const dir = upstreamBase("next");
