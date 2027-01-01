@@ -45,7 +45,7 @@ overrides:
   # the tree is 11.x. glob 13 calls APIs minimatch 11 removed, so Storybook's
   # docgen plugin moves to glob 14, which uses minimatch 11.
   minimatch: ">=11.0.10"
-  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.6"
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.9"
 
 auditConfig:
   ignoreGhsas:
