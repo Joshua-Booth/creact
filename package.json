@@ -42,7 +42,7 @@
     "ky": "^2.2.0",
     "lucide-react": "^1.80.0",
     "nuqs": "^2.10.3",
-    "posthog-js": "^1.455.2",
+    "posthog-js": "^1.467.14",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.2",
     "react-dom": "^19.3.1",
