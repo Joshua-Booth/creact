@@ -1,8 +1,8 @@
 min_version = "2024.9.5"
 
 [tools]
-node = "26.13.1"
-pnpm = "12.24.0"
+node = "26.15.1"
+pnpm = "12.31.0"
 
 [env]
 # Runtime default for dev, preview and E2E servers. The build tasks override it,
