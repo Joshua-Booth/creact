@@ -91,6 +91,7 @@
     "packages/create-creact/src/layer.ts": 987,
     "packages/create-creact/src/ui.ts": 659,
     "scripts/build-registry.ts": 690,
+    "scripts/merge-coverage.ts": 544,
     "src/shared/lib/data-grid-core/data-grid.ts": 521,
     "src/shared/lib/data-grid-core/use-data-grid.ts": 3685,
     "src/shared/ui/button-group/button-group.stories.tsx": 560,
