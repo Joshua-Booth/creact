@@ -8,7 +8,7 @@ import { cn } from "cn";
 
 /** Style variants for the {@link Marker} component. */
 const markerVariants = cva(
-  `text-muted-foreground [a]:hover:text-foreground relative flex min-h-4 w-full items-center gap-2 text-left text-sm [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3`,
+  `text-muted-foreground [a]:hover:text-foreground group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3`,
   {
     variants: {
       variant: {
