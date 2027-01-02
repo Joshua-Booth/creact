@@ -2005,6 +2005,11 @@
           "target": "~/.storybook/storybook-dark.css"
         },
         {
+          "path": ".storybook/storybook.lock",
+          "type": "registry:file",
+          "target": "~/.storybook/storybook.lock"
+        },
+        {
           "path": ".storybook/tsconfig.json",
           "type": "registry:file",
           "target": "~/.storybook/tsconfig.json"

@@ -6,6 +6,7 @@ import { Loader2Icon } from "lucide-react";
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <Loader2Icon
+      data-slot="spinner"
       role="status"
       aria-label={i18next.t("loading")}
       className={cn("size-4 animate-spin", className)}
