@@ -43,6 +43,8 @@ const config: KnipConfig = {
     "shadcn",
     // Used via --custom-formatter flag in CI
     "@csstools/stylelint-formatter-github",
+    // Utility library (kept for future use)
+    "es-toolkit",
     // CLI tool for spell checking (run via mise tasks)
     "cspell",
     "oxfmt",

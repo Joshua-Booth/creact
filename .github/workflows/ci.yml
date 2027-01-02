@@ -188,3 +188,29 @@ jobs:
           path: coverage/merged/
           retention-days: 7
           if-no-files-found: ignore
+
+# Uncomment when Chromatic is set up:
+# 1. Create project at chromatic.com
+# 2. Add CHROMATIC_PROJECT_TOKEN secret to GitHub
+#
+#  chromatic:
+#    name: Chromatic Visual Tests
+#    runs-on: ubuntu-latest
+#    steps:
+#      - uses: actions/checkout@v7
+#        with:
+#          fetch-depth: 0
+#
+#      - uses: ./.github/actions/setup
+#
+#      - name: Build Storybook
+#        run: mise run storybook:build
+#
+#      - name: Run Chromatic
+#        uses: chromaui/action@latest
+#        with:
+#          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+#          storybookBuildDir: storybook-static
+#          exitZeroOnChanges: true
+#          onlyChanged: true
+#          autoAcceptChanges: master
