@@ -35,10 +35,12 @@ overrides:
   # minimatch: forces every transitive copy (Stryker, eslint and its plugins,
   # ts-morph, glob) onto patched >=11.0.25 (GHSA-p9q2-3w37-w9wr), which also
   # covers GHSA-g3hv-75wg-m249 that first moved Stryker onto 11. Every copy in
-  # the tree is 11.x. glob 13 calls APIs minimatch 11 removed, so Storybook's
-  # docgen plugin moves to glob 14, which uses minimatch 11.
+  # the tree is 11.x.
   minimatch: ">=11.0.25"
-  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.9"
+  # glob: forces Storybook's docgen plugin and Sentry's bundler plugin onto
+  # patched >=15.0.14 (GHSA-w4g8-mp59-hhc3). glob 13 also calls APIs minimatch
+  # 11 removed.
+  glob: ">=15.0.14"
   # ws: forces transitive 8.x copies onto patched >=8.23.4 (GHSA-8862-65x6-997w,
   # GHSA-25qv-j4h4-x525, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr).
   "ws@>=8 <8.23.4": "^8.23.4"
