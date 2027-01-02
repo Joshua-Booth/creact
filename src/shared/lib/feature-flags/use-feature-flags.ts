@@ -1,5 +1,4 @@
 import {
-  useActiveFeatureFlags,
   useFeatureFlagEnabled,
   useFeatureFlagPayload,
   useFeatureFlagVariantKey,
@@ -83,18 +82,4 @@ export const useFeatureFlagConfig = <T = FeatureFlagPayload>(
   const payload = useFeatureFlagPayload(key);
 
   return (payload as T | undefined) ?? options?.defaultValue;
-};
-
-/**
- * Get all currently active feature flag keys. Useful for debugging.
- * @returns Array of active feature flag keys
- * @public
- * @example
- * ```tsx
- * const activeFlags = useActiveFlags();
- * console.log("Active flags:", activeFlags);
- * ```
- */
-export const useActiveFlags = () => {
-  return useActiveFeatureFlags();
 };

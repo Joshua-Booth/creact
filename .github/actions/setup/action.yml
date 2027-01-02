@@ -1,6 +1,14 @@
 name: Setup
 description: Install mise, cache pnpm store, and install dependencies
 
+inputs:
+  install:
+    description: Run pnpm install. Turn off for jobs that only need Node and pnpm.
+    default: "true"
+  playwright:
+    description: Install Playwright's Chromium, cached by Playwright version.
+    default: "false"
+
 runs:
   using: composite
   steps:
@@ -12,12 +20,46 @@ runs:
       shell: bash
       run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-    - uses: actions/cache@v6
+    - if: ${{ inputs.install == 'true' }}
+      uses: actions/cache@v6
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+
+    # Without the repo install the store won't match the lockfile, so restore
+    # it but never save it under the lockfile's key.
+    - if: ${{ inputs.install != 'true' }}
+      uses: actions/cache/restore@v6
       with:
         path: ${{ env.STORE_PATH }}
         key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: pnpm-store-${{ runner.os }}-
 
     - name: Install dependencies
+      if: ${{ inputs.install == 'true' }}
       shell: bash
       run: pnpm install --frozen-lockfile
+
+    - name: Get Playwright version
+      if: ${{ inputs.playwright == 'true' }}
+      shell: bash
+      run: echo "PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | cut -d' ' -f2)" >> $GITHUB_ENV
+
+    - name: Cache Playwright browsers
+      if: ${{ inputs.playwright == 'true' }}
+      id: playwright-cache
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+
+    - name: Install Playwright browsers
+      if: ${{ inputs.playwright == 'true' && steps.playwright-cache.outputs.cache-hit != 'true' }}
+      shell: bash
+      run: pnpm exec playwright install --with-deps chromium
+
+    - name: Install Playwright system dependencies
+      if: ${{ inputs.playwright == 'true' && steps.playwright-cache.outputs.cache-hit == 'true' }}
+      shell: bash
+      run: pnpm exec playwright install-deps chromium

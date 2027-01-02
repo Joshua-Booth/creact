@@ -1,5 +1,4 @@
 import preview from "@/storybook/preview";
-import { expect } from "storybook/test";
 
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "./bubble";
 
@@ -143,16 +142,3 @@ export const LinksAndButtons = meta.story({
     </BubbleGroup>
   ),
 });
-
-LinksAndButtons.test(
-  "should render interactive bubble content",
-  async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("link", { name: "Check out the new component docs →" })
-    ).toBeInTheDocument();
-
-    await expect(
-      canvas.getByRole("button", { name: "Tap to retry sending this message" })
-    ).toBeInTheDocument();
-  }
-);

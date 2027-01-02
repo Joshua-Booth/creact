@@ -41,7 +41,11 @@ jobs:
         toolchain: [standalone, vite-plus]
     steps:
       - uses: actions/checkout@v7
+      # The CLI has no dependencies, so skip the repo install and keep only
+      # the pnpm store cache for the scaffolded project's install.
       - uses: ./.github/actions/setup
+        with:
+          install: false
       - name: Scaffold, build, lint and test a project
         run: mise run test:scaffold
         env:

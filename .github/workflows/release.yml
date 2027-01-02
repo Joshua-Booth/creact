@@ -27,6 +27,8 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN }}
 
       - uses: ./.github/actions/setup
+        with:
+          playwright: true
 
       - name: Lint
         run: mise run lint:check
@@ -36,9 +38,6 @@ jobs:
 
       - name: Build
         run: mise run build
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
 
       - name: Test
         run: mise run coverage -- --reporter=github-actions

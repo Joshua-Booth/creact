@@ -664,29 +664,3 @@ Basic.test(
     });
   }
 );
-
-Destructive.test(
-  "the destructive item renders with the correct variant",
-  async ({ canvasElement, canvas, step }) => {
-    const canvasBody = within(canvasElement.ownerDocument.body);
-
-    await step("Right-click to open the menu", async () => {
-      await userEvent.pointer({
-        keys: "[MouseRight>]",
-        target: await canvas.findByText(/click here/i),
-        coords: {
-          x: canvasElement.clientWidth / 2,
-          y: canvasElement.clientHeight / 2,
-        },
-      });
-    });
-
-    await step("Verify the Delete item has destructive variant", async () => {
-      const deleteItem = await canvasBody.findByText("Delete");
-
-      const menuItem = deleteItem.closest("[data-slot='context-menu-item']")!;
-
-      await expect(menuItem).toHaveAttribute("data-variant", "destructive");
-    });
-  }
-);

@@ -22,14 +22,19 @@ Sentry.init({
   // Sentry 11 collects user info, cookies and HTTP bodies by default. Auth
   // requests carry passwords, so keep the v10 opt-out defaults.
   dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
-  integrations: [
-    Sentry.browserTracingIntegration(),
-    Sentry.replayIntegration(),
-  ],
+  integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: env.NODE_ENV === "production" ? 0.1 : 1.0,
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
 });
+
+// Replay is the largest part of the SDK, so it loads in its own chunk, and
+// only when Sentry has a DSN to send recordings to.
+if (env.VITE_SENTRY_DSN) {
+  void import("./lib/sentry-replay").then(({ replayIntegration }) =>
+    Sentry.addIntegration(replayIntegration())
+  );
+}
 
 if (env.VITE_POSTHOG_KEY) {
   posthog.init(env.VITE_POSTHOG_KEY, {

@@ -28,7 +28,6 @@ const config: KnipConfig = {
   ignoreDependencies: [
     // CSS-only dependencies (imported in CSS, not JS)
     "tw-animate-css",
-    "autoprefixer",
     "@fontsource-variable/inter",
     // Tools without knip plugins
     "@feature-sliced/steiger-plugin",
